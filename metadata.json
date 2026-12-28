@@ -1,0 +1,6 @@
+{
+  "name": "Kadim Yarık: Çoklu Evren",
+  "description": "6 özgün mitolojik kahramanlı, 3 bölümlü ve canlı karusel seçim ekranlı tek dosya HTML5 2D aksiyon-platform kombo oyunu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

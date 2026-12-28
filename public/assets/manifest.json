@@ -1,0 +1,134 @@
+{
+  "project": "Kadim Yarik: Coklu Evren — Project Ascension (Living Mythology)",
+  "version": "1.0.0",
+  "artDirection": {
+    "identity": "Living Mythology",
+    "style": "Hand-painted 2.5D cinematic fantasy, painterly realism, bioluminescent nature, volumetric atmosphere",
+    "atmosphericPerspectiveFormula": "T(d) = exp(-sigma * d)",
+    "pointLightFalloffFormula": "I(r) = I0 / (1 + k1*r + k2*r^2)"
+  },
+  "biomes": {
+    "castle": {
+      "name": "Gotik Kale — Ay Isigindaki Kadim Krallik",
+      "palette": {
+        "nightBlue": "#10182F",
+        "mistStone": "#283B59",
+        "mysticViolet": "#786A9E",
+        "moonlight": "#C7D8F4",
+        "warmGold": "#E8B86D"
+      },
+      "layers": [
+        {
+          "id": "castle_vista",
+          "role": "far_vista",
+          "path": "./assets/ascension/castle_vista.jpg",
+          "fallback": "./assets/backgrounds/castle.jpg",
+          "parallaxX": 0.07,
+          "parallaxY": 0.03,
+          "depth": 0.85,
+          "pivot": "center-bottom"
+        },
+        {
+          "id": "castle_mid",
+          "role": "mid_architecture",
+          "path": "./assets/ascension/castle_mid.jpg",
+          "parallaxX": 0.19,
+          "parallaxY": 0.07,
+          "depth": 0.55,
+          "pivot": "center-bottom"
+        }
+      ]
+    },
+    "forest": {
+      "name": "Zehirli Orman — Yasayan Ruhlar Ormani",
+      "showcase": true,
+      "palette": {
+        "deepShadow": "#071D26",
+        "emerald": "#125B55",
+        "bioluminescence": "#38C7A5",
+        "mysticCyan": "#7CE8F5",
+        "magicLilac": "#D7A5F4",
+        "warmSun": "#FFE5A3"
+      },
+      "layers": [
+        {
+          "id": "forest_vista",
+          "role": "far_vista",
+          "path": "./assets/ascension/forest_vista.jpg",
+          "fallback": "./assets/backgrounds/forest.jpg",
+          "parallaxX": 0.07,
+          "parallaxY": 0.03,
+          "depth": 0.85,
+          "pivot": "center-bottom"
+        },
+        {
+          "id": "forest_mid",
+          "role": "mid_sanctuary",
+          "path": "./assets/ascension/forest_mid.jpg",
+          "parallaxX": 0.19,
+          "parallaxY": 0.07,
+          "depth": 0.52,
+          "pivot": "center-bottom"
+        }
+      ]
+    },
+    "glacier": {
+      "name": "Buzul Zirve — Sonsuz Kisin Kralligi",
+      "palette": {
+        "coldShadow": "#10243D",
+        "iceBlue": "#387C9F",
+        "crystal": "#8CD5EB",
+        "snowLight": "#DDF7FF",
+        "auroraMint": "#A8F5D0",
+        "violetMist": "#E5B6F8"
+      },
+      "layers": [
+        {
+          "id": "glacier_vista",
+          "role": "far_vista",
+          "path": "./assets/ascension/glacier_vista.jpg",
+          "fallback": "./assets/backgrounds/glacier.jpg",
+          "parallaxX": 0.07,
+          "parallaxY": 0.03,
+          "depth": 0.85,
+          "pivot": "center-bottom"
+        }
+      ]
+    },
+    "multiverse": {
+      "name": "Coklu Evren Kalesi — Astral Yarık Tapinagi",
+      "palette": {
+        "voidIndigo": "#0B0E24",
+        "astralSlate": "#242A54",
+        "riftTeal": "#48D9C5",
+        "starGold": "#F3C776",
+        "nebulaViolet": "#B68CF7"
+      },
+      "layers": [
+        {
+          "id": "multiverse_vista",
+          "role": "far_vista",
+          "path": "./assets/ascension/multiverse_vista.jpg",
+          "fallback": "./assets/backgrounds/multiverse.jpg",
+          "parallaxX": 0.07,
+          "parallaxY": 0.03,
+          "depth": 0.85,
+          "pivot": "center-bottom"
+        }
+      ]
+    }
+  },
+  "heroes": [
+    { "id": "valkyrie", "path": "./assets/heroes/valkyrie.jpg" },
+    { "id": "shinobi", "path": "./assets/heroes/shinobi.jpg" },
+    { "id": "golem", "path": "./assets/heroes/golem.jpg" },
+    { "id": "chronowarlock", "path": "./assets/heroes/chronowarlock.jpg" },
+    { "id": "frostpriestess", "path": "./assets/heroes/frostpriestess.jpg" },
+    { "id": "demonlord", "path": "./assets/heroes/demonlord.jpg" },
+    { "id": "rocky", "path": "./assets/heroes/rocky.jpg" },
+    { "id": "salah", "path": "./assets/heroes/salah.jpg" },
+    { "id": "ben10", "path": "./assets/heroes/ben10.jpg" },
+    { "id": "rick", "path": "./assets/heroes/rick.jpg" },
+    { "id": "morty", "path": "./assets/heroes/morty.jpg" }
+  ]
+}
