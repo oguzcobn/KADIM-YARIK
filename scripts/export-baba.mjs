@@ -7,7 +7,7 @@ const source = readFileSync('public/kadim-yarik.html','utf8');
 if (!source.includes('kadim_yarik_save_v1') || !source.includes('src="/_lib/baba-sdk.js')) throw Error('Check BABA SDK and save compatibility');
 const html = source.replace('src="/_lib/baba-sdk.js','src="../_lib/baba-sdk.js').replaceAll("'/assets/aistudio/","'./assets/aistudio/");
 for (const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) new Script(m[1]);
-for (const [,path] of html.matchAll(/'\.\/(assets\/aistudio\/[\w.-]+)'/g)) {
+for (const [,path] of html.matchAll(/'\.\/(assets\/(?:aistudio|char-videos)\/[\w.-]+)'/g)) {
   mkdirSync(dirname(dir+'/'+path),{recursive:true});
   copyFileSync('public/'+path,dir+'/'+path);
 }
