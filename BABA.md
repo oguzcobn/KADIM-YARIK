@@ -38,4 +38,4 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 ## v708 (yayınlanmadı) — ALAZ (28. kahraman)
 - Uçan ateş kahramanı. Kaynak: ky/alaz*.js|txt, beden ky7/yk/alaz.py (Gemini görselleri gelince parçalar buradan değişir), video ky7/vid/alaz_*.py.
 - kyAlev: gürültüyle üretilen döngülü alev kareleri (dil/top, turuncu/beyaz). Uçuş: p.alUc, ısı p.alIsi, klip ucus/glide.
-- Portre ve video şimdilik oyun içinden; Gemini görselleri bekleniyor.
+- Beden, 4 yüz ifadesi, portre ve video kullanıcının Gemini görsellerinden (29.12.2026); kesici ky7/yk/alaz.py, eski çizilmiş beden alaz_eski.py.
