@@ -30,3 +30,7 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 - Kaynak: ky/{sidra,yanki,gpt,claude,ortak}.js, ky/yeni_*.js, ky7/yk (parça kesiciler), ky7/vid (video üretimi).
 - Videolar kapak resimlerinden/önizleme sahnesinden üretildi; gerçek fragman gelirse assets/char-videos içinde değiştir.
 - Kale ay ışığı yıkaması %26 -> %11 (bütün figürler netleşti), konuşma balonu başın üstüne alındı.
+
+## v707 (yayınlanmadı) — mobil sol çubuk hareketleri
+- Yukarı it zıpla (kısa=alçak, tut=yüksek), merkeze dönmeden tekrar it çift zıpla; aşağı eğil / havada hızlı in; iki kez aşağı ya da 0,5 sn tut: platformdan in; yana iki kez atıl. Kod: Dokun.jest / adim.
+- Zıplama düğmesi varsayılan gizli; Duraklat menüsünden açılır (localStorage kadim_zip_dugme). Test: ky7/cb3.py (sabit saatli), cb4.py (düzen).
