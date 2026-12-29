@@ -18,3 +18,8 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 - İlk altı kahramanın pasifi: Göğün Kızı, Köz, Buz Kabuğu, Sırttan Vuruş, Taş Kabuk, Geri Sarma (`ikTick`, `ikVurus`, `ikHasar`, `ikSkill`).
 - 1080p video: carmina, human, yeniceri, valkyrie, chronowarlock. Diğer 18 video 720p.
 - BABA.'da yayın yalnız açık onayla.
+
+## Canlı Sahne (bölüm sanatı)
+- `SD` modülü: boyanmış zeminler (orman/buz/evren), resmin içinde canlanan tablolar (`c_castle`, `c_forest`, `c_glacier`, `c_multiverse`), tepki veren bitki/kristal/fener, dev yaratıklar.
+- Her hikâye bölümünde 3 anıt (`SD.AN`): vurunca uyanır; üçü uyanınca bölüm değişir, tam can ve 15 sn güç verir.
+- Dokular kodla üretildi, dosyaya gömülü.
