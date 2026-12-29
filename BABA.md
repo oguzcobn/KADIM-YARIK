@@ -34,3 +34,8 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 ## v707 (yayınlanmadı) — mobil sol çubuk hareketleri
 - Yukarı it zıpla (kısa=alçak, tut=yüksek), merkeze dönmeden tekrar it çift zıpla; aşağı eğil / havada hızlı in; iki kez aşağı ya da 0,5 sn tut: platformdan in; yana iki kez atıl. Kod: Dokun.jest / adim.
 - Zıplama düğmesi varsayılan gizli; Duraklat menüsünden açılır (localStorage kadim_zip_dugme). Test: ky7/cb3.py (sabit saatli), cb4.py (düzen).
+
+## v708 (yayınlanmadı) — ALAZ (28. kahraman)
+- Uçan ateş kahramanı. Kaynak: ky/alaz*.js|txt, beden ky7/yk/alaz.py (Gemini görselleri gelince parçalar buradan değişir), video ky7/vid/alaz_*.py.
+- kyAlev: gürültüyle üretilen döngülü alev kareleri (dil/top, turuncu/beyaz). Uçuş: p.alUc, ısı p.alIsi, klip ucus/glide.
+- Portre ve video şimdilik oyun içinden; Gemini görselleri bekleniyor.
