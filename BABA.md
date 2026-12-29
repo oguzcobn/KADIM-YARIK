@@ -24,3 +24,9 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 - Her hikâye bölümünde 3 anıt (`SD.AN`): vurunca uyanır; üçü uyanınca bölüm değişir, tam can ve 15 sn güç verir.
 - Dokular kodla üretildi, dosyaya gömülü.
 - Boss zorluğu: ana boss canı ×4, mini ×2,2; vuruş tavanı ve patlama direnci (`bossDiren`), sersemletme direnci (`bossTik`), faz geçişinde hasar almaz, faz 2-3te art arda saldırı; ters çalışan `bossTempo` düzeltildi.
+
+## v706 — dört yeni kahraman (29.12.2026)
+- SİDRA KORS (pergel, çentik), YANKI (rezonans, ritim), GPT (körük, basınç), CLAUDE (kantar, borç). İki Yankı paketi tek karakterde birleşti.
+- Kaynak: ky/{sidra,yanki,gpt,claude,ortak}.js, ky/yeni_*.js, ky7/yk (parça kesiciler), ky7/vid (video üretimi).
+- Videolar kapak resimlerinden/önizleme sahnesinden üretildi; gerçek fragman gelirse assets/char-videos içinde değiştir.
+- Kale ay ışığı yıkaması %26 -> %11 (bütün figürler netleşti), konuşma balonu başın üstüne alındı.
