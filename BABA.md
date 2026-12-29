@@ -11,3 +11,10 @@ Kaynak, BABA'daki yayınla (oguzcobn/baba. 09ded76) eşitlendi: V7 kahraman seç
 HUMAN kodu: `RIGS.human`, `humanTick`, `humanSkill`, `huSezgi`, `hu*` efektleri, `assets/char-videos/human.mp4`.
 
 Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu depoda olmayan bir değişiklik varsa önce buraya taşıyın.
+
+## 29 Aralık 2026 durumu
+- 23 kahraman. Yeni: CARMINA, BARUT, BÖRÜ. Net görseller `assets/hd/<id>.webp` (dosyadan açınca yalnız gömülü olanlar).
+- Hareket ve güçleri baştan yazılanlar: Yeniçeri, Wallace, Kedi Kral (tümü); Valkyrie Q/R, İblis Lordu kombo/Q/R, Buz Rahibesi Q ve R pozu, Kronomaj R pozu, Tulga'nın üç dönüşüm pozu.
+- İlk altı kahramanın pasifi: Göğün Kızı, Köz, Buz Kabuğu, Sırttan Vuruş, Taş Kabuk, Geri Sarma (`ikTick`, `ikVurus`, `ikHasar`, `ikSkill`).
+- 1080p video: carmina, human, yeniceri, valkyrie, chronowarlock. Diğer 18 video 720p.
+- BABA.'da yayın yalnız açık onayla.
