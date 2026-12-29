@@ -31,11 +31,17 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 - Videolar kapak resimlerinden/önizleme sahnesinden üretildi; gerçek fragman gelirse assets/char-videos içinde değiştir.
 - Kale ay ışığı yıkaması %26 -> %11 (bütün figürler netleşti), konuşma balonu başın üstüne alındı.
 
-## v707 (yayınlanmadı) — mobil sol çubuk hareketleri
+## v707 (canlıda) — mobil sol çubuk hareketleri
 - Yukarı it zıpla (kısa=alçak, tut=yüksek), merkeze dönmeden tekrar it çift zıpla; aşağı eğil / havada hızlı in; iki kez aşağı ya da 0,5 sn tut: platformdan in; yana iki kez atıl. Kod: Dokun.jest / adim.
 - Zıplama düğmesi varsayılan gizli; Duraklat menüsünden açılır (localStorage kadim_zip_dugme). Test: ky7/cb3.py (sabit saatli), cb4.py (düzen).
 
-## v708 (yayınlanmadı) — ALAZ (28. kahraman)
+## v708 (canlıda) — ALAZ (28. kahraman)
 - Uçan ateş kahramanı. Kaynak: ky/alaz*.js|txt, beden ky7/yk/alaz.py (Gemini görselleri gelince parçalar buradan değişir), video ky7/vid/alaz_*.py.
 - kyAlev: gürültüyle üretilen döngülü alev kareleri (dil/top, turuncu/beyaz). Uçuş: p.alUc, ısı p.alIsi, klip ucus/glide.
 - Beden, 4 yüz ifadesi, portre ve video kullanıcının Gemini görsellerinden (29.12.2026); kesici ky7/yk/alaz.py, eski çizilmiş beden alaz_eski.py.
+
+## v709 — ALAZ ateş topu onarımı
+- v708'de ALAZ'ın dokunuşluk K ateş topu doğduğu karede siliniyordu (mermide `grav` tanımsız → y = NaN). `grav: 0` verildi. Yeni mermi eklerken `grav` mutlaka yazılmalı.
+
+## ZEMHERİ (29. kahraman, HAZIRLIKTA — oyunda görünmez)
+- Güçler, kayma, animasyon hazır; `ZEM=1` ile yalnız deneme yapısına girer. Gemini beden görselleri ve videosu bekleniyor.
