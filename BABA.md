@@ -23,3 +23,4 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 - `SD` modülü: boyanmış zeminler (orman/buz/evren), resmin içinde canlanan tablolar (`c_castle`, `c_forest`, `c_glacier`, `c_multiverse`), tepki veren bitki/kristal/fener, dev yaratıklar.
 - Her hikâye bölümünde 3 anıt (`SD.AN`): vurunca uyanır; üçü uyanınca bölüm değişir, tam can ve 15 sn güç verir.
 - Dokular kodla üretildi, dosyaya gömülü.
+- Boss zorluğu: ana boss canı ×4, mini ×2,2; vuruş tavanı ve patlama direnci (`bossDiren`), sersemletme direnci (`bossTik`), faz geçişinde hasar almaz, faz 2-3te art arda saldırı; ters çalışan `bossTempo` düzeltildi.
