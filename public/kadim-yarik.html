@@ -31476,6 +31476,7 @@ boya(c, OX, OY, f, kandil, B) { if (!GFX.get().dynamicLights) return; const i = 
         let pCount = 0;
         for (const pr of game.projectiles) {
           if (pCount >= 6) break;
+          if (pr.kind === 'zeMek' || pr.kind === 'zeKiy') { if (!game._zeIsik || game._zeIsik !== game.time) { game._zeIsik = game.time; pushLight(pr.x, pr.y, 80, '120, 195, 250', 0.2); } continue; }
           const isPlayer = pr.owner === 'player';
           let prRgb = isPlayer ? '255, 229, 163' : '244, 114, 182';
           if (pr.color === '#38BDF8' || pr.color === '#7DD3FC' || pr.color === '#0EA5E9') prRgb = '56, 189, 248';

@@ -40,8 +40,9 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 - kyAlev: gürültüyle üretilen döngülü alev kareleri (dil/top, turuncu/beyaz). Uçuş: p.alUc, ısı p.alIsi, klip ucus/glide.
 - Beden, 4 yüz ifadesi, portre ve video kullanıcının Gemini görsellerinden (29.12.2026); kesici ky7/yk/alaz.py, eski çizilmiş beden alaz_eski.py.
 
-## v709 — ALAZ ateş topu onarımı
+## v709 (canlıda) — ALAZ ateş topu onarımı
 - v708'de ALAZ'ın dokunuşluk K ateş topu doğduğu karede siliniyordu (mermide `grav` tanımsız → y = NaN). `grav: 0` verildi. Yeni mermi eklerken `grav` mutlaka yazılmalı.
 
 ## ZEMHERİ (29. kahraman, HAZIRLIKTA — oyunda görünmez)
 - Güçler, kayma, animasyon hazır; `ZEM=1` ile yalnız deneme yapısına girer. Gemini beden görselleri ve videosu bekleniyor.
+- Kaynakları: hazirlik/ klasörü (yama betiği dahil).
