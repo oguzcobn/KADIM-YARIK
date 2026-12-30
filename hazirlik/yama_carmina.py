@@ -323,6 +323,11 @@ if os.path.exists('sr/portre.json'):
     for k,v in json.load(open('sr/portre.json')).items():
         if k in('carmina','barut','boru','sidra','yanki','gpt','claude','alaz','zemheri','poyraz','tulpar','ebren','vakit','samyeli','zigana','studyo'):continue
         s,n=re.subn(r"(\n    %s: ')data:image/webp;base64,[^']+'"%k,lambda m:m[1]+"data:image/webp;base64,"+v+"'",s,count=1);assert n==1,k
+# yeni logo (hazirlik/logo.py üretir): ana menü başlığı
+import re as _re,base64 as _b
+_svg=_b.b64encode(open('/home/claude/logo/kadim-yarik-logo.svg','rb').read()).decode()
+s,_n=_re.subn(r'<h1 class="g-logo" aria-label="Kadim Yarık">.*?</h1>',lambda m:'<h1 class="g-logo yeniLogo" aria-label="Kadim Yarık: Çoklu Evren"><img alt="" src="data:image/svg+xml;base64,'+_svg+'"></h1>',s,count=1,flags=_re.S);assert _n==1
+rep("#screen-title .g-logo span{display:block","#screen-title .yeniLogo img{display:block;width:clamp(230px,33vw,560px);height:auto;margin:-2.2vw 0 -.6vw -2.4vw;filter:drop-shadow(0 8px 18px #000a);animation:kyLogo .9s cubic-bezier(.2,1.2,.4,1) both}@keyframes kyLogo{from{opacity:0;transform:scale(1.12);filter:brightness(2.6) blur(6px)}}@media(prefers-reduced-motion:reduce){#screen-title .yeniLogo img{animation:none}}@media(max-height:520px) and (orientation:landscape){#screen-title .yeniLogo img{width:min(24vw,calc(36vh*1.62));margin:0 0 -2px -10px}#screen-title .g-alt{display:none}}@media(max-aspect-ratio:11/10){#screen-title .yeniLogo img{width:min(78vw,480px);margin:0 auto}}\n#screen-title .g-logo span{display:block")
 # seçim ekranı mini görselleri: tek stil (yk/mini.py üretir)
 rep("im.src=HERO_HD_PORTRAITS[hero.id]||'';name.textContent","im.src=KY_MINI[hero.id]||HERO_HD_PORTRAITS[hero.id]||'';if(KY_MINI[hero.id])im.className='kyMini';name.textContent")
 rep("  window.kyHdYol = (id) =>","  const KY_MINI = window.KY_MINI = "+open('/home/claude/ky/mini.json').read()+"; // seçim ekranı mini görselleri\n  window.kyHdYol = (id) =>")
