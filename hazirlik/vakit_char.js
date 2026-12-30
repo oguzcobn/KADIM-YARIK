@@ -1,0 +1,38 @@
+    {
+      id: 'vakit',
+      name: "MUVAKKİT",
+      role: "Vakit Bekçisi · Yelkovan ve Kum Saati",
+      universe: "Durmuş Saatler Meydanı",
+      difficulty: 'Orta',
+      accent: '#FFCF73',
+      secondary: '#6FE8D2',
+      glow: 'rgba(255, 207, 115, 0.34)',
+      bgGrad: ["#0E1420", "#4A3517"],
+      stats: { hp: 118, speed: 82, power: 90 },
+      maxHp: 118,
+      moveSpeed: 308,
+      jumpPower: 615,
+      baseDamage: 20,
+      dashCd: 0.9,
+      skill1Cd: 8.0,
+      specialCd: 10.5,
+      ultCd: 24.0,
+      rangedCd: 0.62,
+      meleeDesc: "Yelkovanla kesik → kum saatiyle savurma → Vuruş Saati. Basılı tutunca Tam Saat. Her isabet düşmandan bir saniye çalar, düşman ağırlaşır.",
+      rangedDesc: "Akrep (K): dönerek uçan saat ibresi, değdiğini yavaşlatır. Basılı tutunca Duran Saat: içine giren düşmanın ve merminin zamanı neredeyse durur.",
+      specialName: "Kum Fırtınası",
+      specialShort: "Kum saatini ters çevirir: ilerleyen kum hortumu düşmanları sürükler, havaya kaldırır.",
+      passiveName: "Son Bir Saniye",
+      passiveDesc: "Ölümcül darbe geldiğinde zaman üç saniye geri sarılır ve hayatta kalır (45 saniyede bir). Zıplamayı basılı tutunca zamanı ağırlaştırıp süzülür.",
+      skills: [
+        { key: 'Q', name: "Geri Sarma", short: "2,5 saniye önceki yerine ve canına döner; geçtiği iz düşmanı keser", cd: 8.0, icon: 'chronoEcho' },
+        { key: 'F', name: "Kum Fırtınası", short: "İlerleyen altın kum hortumu sürükler ve kaldırır", cd: 10.5, icon: 'chronoBeam' },
+        { key: 'R', name: "On İki", short: "Dünya durur. Dev kadran on iki kez vurur, bütün darbeler aynı anda iner", cd: 24.0, icon: 'grandStasis', isUlt: true }
+      ],
+      quotes: ["Vaktin geldi. Biraz da geçti.", "Acele etme. Ben zaten hep zamanındayım.", "Bu darbeyi bir kez gördüm.", "Saat on iki. Herkes için."],
+      combos: [
+        { dur: 0.28, reach: 98, height: 66, dmgMult: 1.0, lunge: 110, kbX: 180, kbY: -60, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.33, reach: 96, height: 82, dmgMult: 1.14, lunge: 100, kbX: 220, kbY: -180, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.5, reach: 106, height: 92, dmgMult: 1.75, lunge: 120, kbX: 240, kbY: 250, hitStop: 0.03, type: 'seismicSlam' }
+      ]
+    },
