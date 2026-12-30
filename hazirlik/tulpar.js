@@ -88,7 +88,17 @@
     RIGS.tulpar.P.kext = 40;
     RIGS.tulpar.moves = { 4: ['idleInspect', null, 'Rünlere bakma'], 95: ['tuzak', [0.26, 0.5]], 96: ['nova', [0.2, 0.9]], 97: ['ult', [0.6, 2.1]], 98: ['castSky', [0.24, 0.46]] };
     window.kyRuh = (c, ad, x, y, d, s, rot, al) => { const R = RIGS.tulpar, m = R.parts[ad], hd = hdOf(R), z = hd ? 2 : 1, im = hd || R.img; if (!im) return; c.save(); c.translate(x, y); c.scale(d * s, s); c.rotate(rot || 0); c.globalAlpha *= al === undefined ? 1 : al; c.drawImage(im, m[0] * z, m[1] * z, m[2] * z, m[3] * z, m[4], m[5], m[2], m[3]); c.restore(); }; // ata ruhları: kurt ve kanatlı at
-    window.kyYilan = (c, fn, n, w, al = 1, bas = 1) => { // rün yılanı: fn(u) → [x, y], u: 0 kuyruk, 1 baş
+    /* gerçekçi yılan: Blender'da çekilmiş gövde şeridi + baş, eğri boyunca dilim dilim */
+    const TU_YL = {}; const tuYlR = (ad) => { let i = TU_YL[ad]; if (!i) { i = TU_YL[ad] = new Image(); i.src = window.kyHdYol(ad); } return i.complete && i.naturalWidth ? i : null; };
+    window.kyYilanDev = (c, x, y, d, H, u, al) => { const im = tuYlR('tulpar_yilan'); if (!im) return false; const f = clamp(Math.floor(u * 28), 0, 27), k = H / 480, W = im.naturalWidth / 7, Y = im.naturalHeight / 4; c.save(); c.translate(x, y); c.scale(d * k, k); c.globalAlpha = al; c.drawImage(im, (f % 7) * W, Math.floor(f / 7) * Y, W, Y, -66, -449, 432, 480); c.restore(); return true; };
+    window.kyYilanHazir = () => { tuYlR('tulpar_yilan'); tuYlR('tulpar_yilan2'); };
+    window.kyYilan = (c, fn, n, w, al = 1, bas = 1, agiz = 0) => { // fn(u) → [x, y], u: 0 kuyruk, 1 baş
+      const im = tuYlR('tulpar_yilan2'); if (im) {
+        const P = []; for (let i = 0; i <= n; i++) P.push(fn(i / n)); const yon = P[n][0] >= P[Math.max(0, n - 5)][0] ? 1 : -1, SW = 2048 / n, k = w / 128; c.save(); c.globalAlpha = al;
+        for (let i = 0; i < n; i++) { const a = P[i], b = P[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 0.01; c.save(); c.translate(a[0], a[1]); c.rotate(Math.atan2(dy, dx)); c.scale(1, yon); c.drawImage(im, i * SW, 0, Math.min(SW + 10, 2048 - i * SW), 150, 0, -75 * k, L * (Math.min(SW + 10, 2048 - i * SW) / SW), 150 * k); c.restore(); }
+        if (bas) { const a = P[n], b = P[n - 1]; c.translate(a[0], a[1]); c.rotate(Math.atan2(a[1] - b[1], a[0] - b[0])); c.scale(k * 1.08, k * 1.08 * yon); c.drawImage(im, agiz ? 420 : 0, 150, 420, 420, -78, -210, 420, 420); }
+        c.restore(); return;
+      }
       const P = []; for (let i = 0; i <= n; i++) P.push(fn(i / n)); c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; const G = (i) => w * (0.18 + 0.82 * Math.sin(Math.PI * Math.min(1, 0.16 + (i / n) * 0.72)));
       const ciz = (k, r, a) => { c.globalAlpha = al * a; c.strokeStyle = r; for (let i = 0; i < n; i++) { c.lineWidth = Math.max(0.5, G(i) * k); c.beginPath(); c.moveTo(P[i][0], P[i][1]); c.lineTo(P[i + 1][0], P[i + 1][1]); c.stroke(); } };
       c.globalCompositeOperation = 'lighter'; ciz(2.3, '#0FA85A', 0.16); c.globalCompositeOperation = 'source-over'; ciz(1, '#0A5A3A', 0.95); ciz(0.72, '#1FA566', 0.95); ciz(0.3, '#9CF5C2', 0.9); c.globalAlpha = al * 0.55; c.strokeStyle = '#063D27'; c.lineWidth = Math.max(0.6, w * 0.06); for (let i = 1; i < n; i++) { const dx = P[i + 1][0] - P[i - 1][0], dy = P[i + 1][1] - P[i - 1][1], L = Math.hypot(dx, dy) || 1, g = G(i) * 0.42; c.beginPath(); c.moveTo(P[i][0] - dy / L * g, P[i][1] + dx / L * g); c.quadraticCurveTo(P[i][0] + dx / L * g, P[i][1] + dy / L * g, P[i][0] + dy / L * g, P[i][1] - dx / L * g); c.stroke(); }
