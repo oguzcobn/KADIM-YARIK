@@ -3,7 +3,7 @@ import sys,os,re,json,base64,io,numpy as np,cv2,onnxruntime as ort
 from PIL import Image
 sys.path.insert(0,'/home/claude/ky7/yk');from kes import yesil
 U='/mnt/user-data/uploads/%s-image.jpg';V='/home/claude/ky7/assets/char-videos/%s.webp';R='/tmp/mn/%s_p.png'
-S=dict(attila=(V,.5,.34,.72),barut=('2110b81d',.585,.375,.40),baskin=(V,.5,.40,.78),boru=(V,.49,.42,.88),carmina=(V,.5,.32,.64),chronowarlock=(V,.5,.42,.72),claude=(R,.53,.31,.50),deagle=(V,.46,.40,.66),demonlord=(V,.5,.33,.70),
+S=dict(anka=('9166e6a9',.52,.135,.145),attila=(V,.5,.34,.72),barut=('2110b81d',.585,.375,.40),baskin=(V,.5,.40,.78),boru=(V,.49,.42,.88),carmina=(V,.5,.32,.64),chronowarlock=(V,.5,.42,.72),claude=(R,.53,.31,.50),deagle=(V,.46,.40,.66),demonlord=(V,.5,.33,.70),
  ebren=('1295b901',.60,.19,.205),firtina=(V,.5,.44,.72),frostpriestess=(V,.5,.38,.72),golem=(V,.5,.35,.68),gpt=(R,.56,.26,.50),human=(V,.5,.48,.82),katran=(V,.49,.32,.56),kedikral=(V,.47,.35,.70),nuve=(V,.5,.42,.82),oguzhan=(V,.5,.38,.76),
  poyraz=('070fa927',.51,.139,.145),shinobi=(V,.47,.38,.74),sidra=(V,.5,.22,.42),tabutkemal=(V,.5,.44,.76),tulga=(V,.5,.47,.78),tulpar=('58d28228',.55,.155,.19),vakit=('37ae0880',.515,.135,.135),valkyrie=(V,.43,.44,.68),wallace=(V,.52,.31,.64),
  yanki=(V,.5,.36,.44),yeniceri=(V,.55,.45,.86),yunus=(V,.49,.40,.80),zemheri=('12c7c35f',.525,.135,.15),alaz=(R,.52,.47,.84),samyeli=('408bfbbc',.525,.128,.15),studyo=('a7ff2d69',.53,.148,.155),zigana=('4a3157c7',.55,.182,.165))
