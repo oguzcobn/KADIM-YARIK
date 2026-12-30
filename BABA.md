@@ -61,4 +61,4 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 - 2026-12-30: 34. kahraman SAMYELİ (col gezgini) ve yeni CLAUDE/GPT videolari kaynakta. Site: v715.
 - 2026-12-30: ZİGANA (35. kahraman, orman kaplanı): Sürmene palası, Hamsi Akını / Kükreme, Kaplan Sıçrayışı, Zigana Sisi, Karadeniz Dalgası, Kan İzi. Omuzluktaki kulüp arması oyun modelinde ve kapakta kaldırıldı (hamsi nişanı); videoda duruyor. Site: v715.
 - 2026-12-30: 36. kahraman STUDIO-01 (koruma robotu, plazma tufegi) kaynakta. Site: v716.
-- 2026-12-30: Secim ekranindaki 36 mini gorsel tek stile gecti (hazirlik/mini_gorsel.py). Yeni kahraman eklenince bu betige bir satir ekle. Site yayini bekliyor.
+- 2026-12-30: Secim ekranindaki 36 mini gorsel tek stile gecti (hazirlik/mini_gorsel.py). Yeni kahraman eklenince bu betige bir satir ekle. Site: v717.
