@@ -1,0 +1,38 @@
+    {
+      id: 'tulpar',
+      name: "TULPAR",
+      role: "Kanatlı Alp · Buz Kılıcı ve Ata Ruhları",
+      universe: "Kuleler Şehri",
+      difficulty: 'Zor',
+      accent: '#8FE3D6',
+      secondary: '#2FBF7A',
+      glow: 'rgba(143, 227, 214, 0.34)',
+      bgGrad: ["#0B1218", "#24414A"],
+      stats: { hp: 116, speed: 92, power: 91 },
+      maxHp: 116,
+      moveSpeed: 315,
+      jumpPower: 625,
+      baseDamage: 20,
+      dashCd: 0.9,
+      skill1Cd: 7.5,
+      specialCd: 10.0,
+      ultCd: 23.0,
+      rangedCd: 0.6,
+      meleeDesc: "Buz kılıcı: Tırpan → Kanat Kesiği → Gökten İndirme. Dört isabet düşmanı dondurur. Basılı tutunca Tufan Kesiği.",
+      rangedDesc: "Yılan Rünü (K): düşmanı kovalayan yeşil yılan, ısırınca zehirler. Basılı tutunca Rün Tuzağı: yerde düşmanı tutan zehirli çember.",
+      specialName: "Kanat Fırtınası",
+      specialShort: "Havalanıp kanat çırpar: rüzgâr mermileri savurur, bıçak tüyler saçılır.",
+      passiveName: "Üç Emanet",
+      passiveDesc: "Üç kez zıplar, zıplamayı basılı tutunca süzülür. Yılan, kurt ve kanat güçleri birer nişan yakar. Üçü birden yanınca sıradaki kılıç vuruşu üç atanın gücüyle patlar ve biraz can verir.",
+      skills: [
+        { key: 'Q', name: "Bozkır Kurdu", short: "Hayalet kurt ileri atılır, önüne geleni sürükler ve ısırır", cd: 7.5, icon: 'shadowStep' },
+        { key: 'F', name: "Kanat Fırtınası", short: "Mermi savuran rüzgâr, iki yana bıçak tüyler", cd: 10.0, icon: 'aegisBeam' },
+        { key: 'R', name: "Üç Ata", short: "Kurt yeri, kanatlı at göğü biçer; dev yılan yerden fışkırır", cd: 23.0, icon: 'valhalla', isUlt: true }
+      ],
+      quotes: ["Rüzgâr hazır, ben de hazırım.", "Bu kanatları kardeşim yaptı.", "Atalarım yanımda uçuyor.", "Kuleden atladım, senden mi korkacağım?"],
+      combos: [
+        { dur: 0.29, reach: 96, height: 66, dmgMult: 1.0, lunge: 120, kbX: 190, kbY: -60, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.34, reach: 98, height: 84, dmgMult: 1.14, lunge: 110, kbX: 150, kbY: -260, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.52, reach: 106, height: 92, dmgMult: 1.75, lunge: 140, kbX: 240, kbY: 260, hitStop: 0.03, type: 'seismicSlam' }
+      ]
+    },

@@ -47,6 +47,9 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 - Buz postacısı: patenle kayar, hız biriktirir. Beden Gemini görsellerinden hazirlik/zemheri_kesici.py ile kesildi.
 - Kaynakları: hazirlik/ klasörü (yama betiği dahil).
 
-## v711 (yayınlanmadı) — KAPTAN POYRAZ (30. kahraman) + yıldızsız videolar
+## v711 (v712 ile canlıda) — KAPTAN POYRAZ (30. kahraman) + yıldızsız videolar
 - Gök korsanı: şimşekli pala, çakmaklı tabanca (K / basılı Dolu Namlu), YÜK 0-5, Q kanca, F çember, R hayalet gemi. Kaynaklar hazirlik/poyraz*.
 - 23 karakter videosu ve kapak karesinden Gemini'nin küçük yıldızı kaldırıldı (hazirlik/yildiz_sil.py, ters saydamlık).
+
+## v712 (canlıda) — TULPAR (31. kahraman)
+- Kanatlı alp: buz kılıcı, iki eklemli mekanik kanat (3 zıplama + süzülme), K yılan rünü / basılı rün tuzağı, Q bozkır kurdu, F kanat fırtınası, R üç ata. Üç Emanet nişanları. Kurt ve at ruhları videosundan maskelendi (hazirlik/tulpar_kesici.py).
