@@ -58,4 +58,5 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 
 - 2026-12-30: 33. kahraman MUVAKKİT (kod kimligi: vakit), zaman bükücü. v714 ile EVREN ve yeni SİDRA/YANKI videolariyla birlikte yayinlandi.
 
-- 2026-12-30: 34. kahraman SAMYELİ (col gezgini) ve yeni CLAUDE/GPT videolari kaynakta. Site yayini bekliyor.
+- 2026-12-30: 34. kahraman SAMYELİ (col gezgini) ve yeni CLAUDE/GPT videolari kaynakta. Site: v715.
+- 2026-12-30: ZİGANA (35. kahraman, orman kaplanı): Sürmene palası, Hamsi Akını / Kükreme, Kaplan Sıçrayışı, Zigana Sisi, Karadeniz Dalgası, Kan İzi. Omuzluktaki kulüp arması oyun modelinde ve kapakta kaldırıldı (hamsi nişanı); videoda duruyor. Site: v715.

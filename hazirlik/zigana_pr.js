@@ -1,0 +1,2 @@
+if (pr.kind === 'zgHamsi') { const g = Math.min(1, pr.life * 6), a = Math.atan2(pr.vy, pr.vx); ctx.globalCompositeOperation = 'lighter'; for (let i = 1; i < 6; i++) { ctx.globalAlpha = 0.3 * g * (1 - i / 6); ctx.fillStyle = '#FFB53A'; ctx.beginPath(); ctx.arc(-Math.cos(a) * i * 9, -Math.sin(a) * i * 9 + 2 * Math.sin(i + pr.life * 30), 6 - i * 0.8, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; kySis.hamsi(ctx, 0, 0, a, 34, pr.life * 2 + (pr.zgG || 0), g);
+    }

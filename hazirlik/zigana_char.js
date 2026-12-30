@@ -1,0 +1,38 @@
+    {
+      id: 'zigana',
+      name: "ZİGANA",
+      role: "Orman Kaplanı · Pala ve Pençe",
+      universe: "Sisli Orman Tapınağı",
+      difficulty: 'Kolay',
+      accent: '#F08A2E',
+      secondary: '#7A1F3D',
+      glow: 'rgba(240, 138, 46, 0.34)',
+      bgGrad: ["#0F1712", "#5A3A1C"],
+      stats: { hp: 140, speed: 90, power: 96 },
+      maxHp: 140,
+      moveSpeed: 330,
+      jumpPower: 640,
+      baseDamage: 21,
+      dashCd: 0.8,
+      skill1Cd: 7.0,
+      specialCd: 11.0,
+      ultCd: 24.0,
+      rangedCd: 0.62,
+      meleeDesc: "Hamsili pala: çapraz kesiş → pençe → horon dönüşüyle yeri yaran indirme. Basılı tutunca pusuya yatar, Avcı Hamlesi'yle avın üstüne atlar.",
+      rangedDesc: "Hamsi Akını (K): paladan dört altın hamsi fırlar, düşmanı kovalar. Basılı tutunca Kükreme: önündekileri sersemletir, mermileri dağıtır.",
+      specialName: "Zigana Sisi",
+      specialShort: "Sis çöker: yarı hasar alır, daha sert vurur; sisin içinden hayalet kaplanlar pençe atar.",
+      passiveName: "Kan İzi",
+      passiveDesc: "Her vuruş düşmanda bir iz bırakır. Dört iz birikince düşman kanar; Zigana kokuyu alır, hızlanır ve daha sert vurur.",
+      skills: [
+        { key: 'Q', name: "Kaplan Sıçrayışı", short: "Avın üstüne atlar, dört hızlı pençeyle parçalar; kanayanı önce seçer", cd: 7.0, icon: 'shadowStep' },
+        { key: 'F', name: "Zigana Sisi", short: "4 saniye sis: yarı hasar, sert vuruş, hayalet kaplanlar", cd: 11.0, icon: 'blizzard' },
+        { key: 'R', name: "Karadeniz Dalgası", short: "Gökten dev kaplan ruhu ısırır, ardından hamsili dalga her şeyi süpürür", cd: 24.0, icon: 'karadenizUlt', isUlt: true }
+      ],
+      quotes: ["Sis çöktü. Şimdi kaç da göreyim.", "Hamsiye laf eden palayı görür.", "Ormanda bir tek ben kaldım. Yeterim.", "Uy, daha yeni ısınıyorum!"],
+      combos: [
+        { dur: 0.34, reach: 108, height: 70, dmgMult: 1.05, lunge: 130, kbX: 200, kbY: 40, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.30, reach: 98, height: 80, dmgMult: 1.0, lunge: 150, kbX: 150, kbY: -190, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.62, reach: 114, height: 98, dmgMult: 1.8, lunge: 170, kbX: 270, kbY: 240, hitStop: 0.03, type: 'seismicSlam' }
+      ]
+    },
