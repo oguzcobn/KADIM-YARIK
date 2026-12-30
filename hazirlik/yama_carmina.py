@@ -338,7 +338,7 @@ rep("im.src=HERO_HD_PORTRAITS[hero.id]||'';name.textContent","im.src=KY_MINI[her
 rep("  window.kyHdYol = (id) =>","  const KY_MINI = window.KY_MINI = "+open('/home/claude/ky/mini.json').read()+"; // seçim ekranı mini görselleri\n  window.kyHdYol = (id) =>")
 rep("#kyCast .kyList img{width:100%;height:100%;object-fit:cover;object-position:center 23%}","#kyCast .kyList img{width:100%;height:100%;object-fit:cover;object-position:center 23%}\n#kyCast .kyList img.kyMini{object-position:center 30%}")
 # görsel parçalı yeni düşmanlar
-_yd=json.dumps({k:json.load(open(f'/home/claude/ky/atlas_{k}.json'))['parts'] for k in('zangoc','vitray','kuklaci','arici')},separators=(',',':'))
+_yd=json.dumps({k:json.load(open(f'/home/claude/ky/atlas_{k}.json'))['parts'] for k in('zangoc','vitray','kuklaci','arici','suluk')},separators=(',',':'))
 rep("  const Hikaye = {",open('/home/claude/ky/yeni_dusman.js',encoding='utf8').read().replace('__YD_ATLAS__',_yd)+"  const Hikaye = {")
 rep("  window.KadimAnim = { sd:","  window.KadimAnim = { yd: YD, ozel: Ozel, sd:")
 rep("const ad = oz[(waveNum + i) % 2]","const ad = oz[(waveNum + i) % oz.length]")
