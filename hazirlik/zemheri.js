@@ -11,14 +11,14 @@
     })());
     /* ---------- ZEMHERİ — donmuş gölün son postacısı: koşmaz, patenle kayar; hızı biriktirir, bıçakla harcar ---------- */
     RIGS.zemheri.P = {
-      sc: 0.95, k: 1, L: { thigh: 48, shin: 47, up: 33, fore: 36 }, hip: 113, ah: 15, toe: 24, heel: 8, nh: [-6, 9], fh: [8, 9], ab: [0, -13], ch: [0, -17], nk: [2, -30], ns: [-14, -16], fs: [17, -18], tw: 8, aMin: 14, rc: 60,
+      sc: 0.92, k: 1, L: { thigh: 48, shin: 47, up: 33, fore: 36 }, hip: 120, ah: 21, toe: 24, heel: 8, nh: [-6, 9], fh: [8, 9], ab: [0, -13], ch: [0, -17], nk: [6, -32], ns: [-17, -15], fs: [19, -17], tw: 8, aMin: 14, rc: 60,
       gait: { b: 17, s: 0.16, lo: 4, hi: 12, run: 58, spr: 66, dw: 0.72, dr: 0.56, ds: 0.5, lw: 6, lr: 18, ref: 352 },
       W: { butt: 0, base: 2, tip: 24, slide: false, gmin: 0, gmax: 0, gstep: 1, com: 0, radius: 12, inertia: 0, stiffness: 120, damping: 12, dual: true, fist: true },
       PV: { nup: [0, 0, 0, 33], nfo: [0, 0, 0, 36], th: [0, 0, 0, 48], sh: [0, 0, 0, 47], foot: [0, 0], fp: [0, 0], np: [0, 0], core: [0, 0], abd: [0, 0], loin: [0, 0], tas: [0, 0], chest: [0, 0], head: [0, 0] },
       loinLen: 24, loinAt: [0, 0], tasAt: [0, 0], capeAt: [-7, 8], paul: 0, upRest: 1.57, elVar: true, limPr: [-1.1, 1.3],
       cape: { none: true, seg: 8, w0: 1, w1: 1, rag: 0, edge: '#000', folds: ['#000'], shade: '#000' }, hand: ['rgba(0,0,0,0)', 'rgba(0,0,0,0)'], eye: null, ghost: '#9FD8FF', trail: 0.42, trailHot: '#F4FCFF'
     };
-    RIGS.zemheri.guard = Object.assign({ px: 0, py: 6, pr: 0.05, s1: 0.06, s2: 0.04, hd: -0.16, ht: 0, tw: -0.2, nfx: -17, nfy: 0, nfr: 0, ffx: 17, ffy: 0, ffr: 0, g2: 0, two: 0, rt: 0, rd: 0, wb: 0 }, PH(-22, 30, 0, 0), yB(26, 24)); RIGS.zemheri.guard.wb = 0;
+    RIGS.zemheri.guard = Object.assign({ px: 0, py: 6, pr: 0.05, s1: 0.06, s2: 0.04, hd: -0.16, ht: 0, tw: -0.2, nfx: -17, nfy: 0, nfr: 0, ffx: 17, ffy: 0, ffr: 0, g2: 0, two: 0, rt: 0, rd: 0, wb: 0 }, PH(-15, 33, 0, 0), yB(24, 26)); RIGS.zemheri.guard.wb = 0;
     use('zemheri');
     {
       const M = yMod, n = yN, f = yF, O = yB, K = uK, T = TAU, S = (x, y) => PH(x, y, 0, 0);
@@ -80,26 +80,30 @@
     RIGS.zemheri.P.sec = (A, e, dt, vs, scrub) => {
       A.uE = e; const z = scrub ? 1 : 1 - Math.exp(-dt * 10), v = scrub ? 0 : clamp((e.vx || 0) * (e.facing || 1) / 420, -1.5, 1.6), w = scrub ? 0 : clamp((e.vy || 0) / 600, -1.2, 1.2); A.zeR = A.zeR || [0, 0]; A.zeR[0] = lerp(A.zeR[0], v, z); A.zeR[1] = lerp(A.zeR[1], w, z);
       if (A.clip && A.clip.name === 'nova' && !scrub && A.t > 0.2 && A.t < 1.02) A.don = Math.cos(A.t * 27) || 0.05; else if (A.clip && /^(idleLong|victory)$/.test(A.clip.name) && !scrub && A.t > 0.5 && A.t < 1.4) A.don = Math.cos((A.t - 0.5) * TAU / 0.45); else A.don = 1; if (Math.abs(A.don) < 0.12) A.don = 0.12 * (Math.sign(A.don) || 1);
-      if (A.J && !scrub) { const J = A.J; e.zeP = { g: yDunya(A, e, J.cx, J.cy - 14), sag: yDunya(A, e, J.wx, J.wy), sol: yDunya(A, e, J.fa.ex, J.fa.ey), a1: yDunya(A, e, J.nl.ex, J.nl.ey + 15), a2: yDunya(A, e, J.fl.ex, J.fl.ey + 15) }; }
+      if (A.J && !scrub) { const J = A.J; e.zeP = { g: yDunya(A, e, J.cx, J.cy - 14), sag: yDunya(A, e, J.wx, J.wy), sol: yDunya(A, e, J.fa.ex, J.fa.ey), a1: yDunya(A, e, J.nl.ex, J.nl.ey + 21), a2: yDunya(A, e, J.fl.ex, J.fl.ey + 21) }; }
+    };
+    const zeEtek = (c, A, R, ad, x, l, faz) => { // paltonun uzun eteği: kendi bacağını gecikmeyle izler, hızla geriye savrulur, çömelince toplanır
+      const J = A.J, [vx, vy] = A.zeR || [0, 0], g = PI / 2 - (A.out[C.rt] || 0), h = Math.abs(A.out[C.rt] || 0) > 0.4 ? 1 : clamp((6 - J.py) / 64, 0.25, 1), d0 = wrap(l.a1 - PI / 2), d = d0 > 1.45 ? d0 - TAU : d0, a = clamp(g + d * (d > 0 ? 0.6 : 0.3) + vx * 0.42 - vy * 0.22 + Math.acos(h) * 0.8 + 0.03 * Math.sin(A.clock * 2.1 + faz), g - 0.7, g + 1.65), w = 0.35 + Math.abs(vx) + 0.6 * Math.abs(vy);
+      yDalga(c, R, ad, J.px + rx(x, -9, J.pr), J.py + ry(x, -9, J.pr), a, (u) => u <= 0 ? 0 : (Math.sin(u * 0.085 - A.clock * (2.2 + 6 * Math.abs(vx)) + faz) * w * 2.2 + vx * 1.5) * Math.pow(u / 62, 1.4), 2);
     };
     RIGS.zemheri.P.back = (c, A, R) => {
       const nm = A.clip ? A.clip.name : '', J = A.J, t = A.clock; let y = ''; for (const [r, h] of ZE_YUZ) if (r.test(nm)) { y = h; break; } RIGS.zemheri.P.kafa = y; const D = RIGS.zemheri.P.degis || (RIGS.zemheri.P.degis = {}); D.nfore = /^(throw|yelpaze|idleRelax|parryHit|ult)$/.test(nm) ? 'acik' : 0; D.f_nfore = /^(idle|idleInspect|yelpaze|ult|victory|finishRec|signature|taunt|runePickup|run|castSky)$/.test(nm) ? 'f_acik' : 0;
-      const [vx, vy] = A.zeR || [0, 0]; if (R.parts.kuyruk) { const g = PI / 2 - (A.out[C.rt] || 0), a = clamp(g + vx * 0.85 + 0.12 - vy * 0.3 * Math.sign(vx + 0.01), g - 1.4, g + 1.7); yDalga(c, R, 'kuyruk', J.px + rx(-8, -6, J.pr), J.py + ry(-8, -6, J.pr), a, (x) => Math.sin(x * 0.11 - t * (3 + 6 * Math.abs(vx))) * x * 0.05 * (0.4 + Math.abs(vx)), 2); }
+      zeEtek(c, A, R, 'f_kuyruk', 7, J.fl, 1.4);
     };
-    RIGS.zemheri.P.etek = (c, A, J, R) => { if (R.parts.canta) part(R, 'canta', J.px + rx(-13, 2, J.pr), J.py + ry(-13, 2, J.pr), J.pr * 0.5 + (A.zeR ? A.zeR[0] * 0.3 : 0) + 0.04 * Math.sin(A.clock * 6), 0, 0, 0); };
+    RIGS.zemheri.P.etek = (c, A, J, R) => { zeEtek(c, A, R, 'kuyruk', -2, J.nl, 0); part(R, 'abdomen', J.bx, J.by, J.a1, 0, 0, 0); if (R.parts.canta) part(R, 'canta', J.px + rx(-15, -9, J.pr), J.py + ry(-15, -9, J.pr), J.pr * 0.5 + (A.zeR ? A.zeR[0] * 0.3 : 0) + 0.04 * Math.sin(A.clock * 6), 0, 0, 0); };
     RIGS.zemheri.P.son = (c, A, J, R) => {
       if (!FX.on) return; const e = A.uE || {}, h = e.zeHiz || 0, t = A.clock; c.setTransform(1, 0, 0, 1, OX, OY); const nx = A.clip ? A.clip.name : '', guc = /^(ult|castSky|charge|atkCharged)$/.test(nx) ? 1 : h;
       c.globalCompositeOperation = 'source-atop'; { // sırttan ay ışığı, yerden buz yansıması: yalnız bedenin üstüne biner
-        const q = c.createLinearGradient(J.cx - 30, J.cy - 34, J.cx - 6, J.cy - 12); q.addColorStop(0, `rgba(206,238,255,${0.2 + 0.12 * guc})`); q.addColorStop(1, 'rgba(150,210,255,0)'); c.fillStyle = q; c.fillRect(-190, -260, 380, 300);
-        const r = c.createLinearGradient(0, 2, 0, -34); r.addColorStop(0, `rgba(120,200,255,${0.12 + 0.2 * guc})`); r.addColorStop(1, 'rgba(120,200,255,0)'); c.fillStyle = r; c.fillRect(-190, -60, 380, 80); }
+        const q = c.createLinearGradient(J.cx - 30, J.cy - 34, J.cx - 6, J.cy - 12); q.addColorStop(0, `rgba(206,238,255,${0.09 + 0.12 * guc})`); q.addColorStop(1, 'rgba(150,210,255,0)'); c.fillStyle = q; c.fillRect(-190, -260, 380, 300);
+        const r = c.createLinearGradient(0, 2, 0, -34); r.addColorStop(0, `rgba(120,200,255,${0.06 + 0.16 * guc})`); r.addColorStop(1, 'rgba(120,200,255,0)'); c.fillStyle = r; c.fillRect(-190, -60, 380, 80); }
       c.globalCompositeOperation = 'source-over';
       { const b = guc, sx = J.cx + rx(-13, -20, J.a2), sy = J.cy + ry(-13, -20, J.a2); for (let i = 0; i < 6; i++) { const g0 = clamp(b * 1.5 - i * 0.09, 0, 1); if (g0 > 0.02) kyBuz.kiymik(c, sx + i * 2.6 - 4, sy + 3 + (i % 2) * 2, J.a2 - 2.35 + i * 0.17, (9 + 9 * Math.abs(Math.sin(i * 2.4 + 1))) * g0, 5.4, i + 1, 0.95); } // omuzda büyüyen kırağı
         if (J.na && J.na.ex !== undefined) for (let i = 0; i < 4; i++) { const g0 = clamp(b * 1.4 - 0.3 - i * 0.1, 0, 1), u = 0.2 + i * 0.2; if (g0 > 0.02) kyBuz.kiymik(c, lerp(J.na.mx, J.na.ex, u), lerp(J.na.my, J.na.ey, u), Math.atan2(J.na.ey - J.na.my, J.na.ex - J.na.mx) - 2.5, (6 + 4 * (i % 2)) * g0, 4, i + 3, 0.9); } }
-      c.globalCompositeOperation = 'lighter'; if (guc > 0.12) for (const l of [J.nl, J.fl]) { const x = l.ex + 6, yy = l.ey + 15, k2 = c.createRadialGradient(x, yy, 1, x, yy, 24); k2.addColorStop(0, `rgba(200,240,255,${0.6 * guc})`); k2.addColorStop(1, 'rgba(90,180,255,0)'); c.save(); c.translate(x, yy); c.scale(1.15, 0.32); c.translate(-x, -yy); c.fillStyle = k2; c.fillRect(x - 26, yy - 26, 52, 52); c.restore(); }
+      c.globalCompositeOperation = 'lighter'; if (guc > 0.12) for (const l of [J.nl, J.fl]) { const x = l.ex + 6, yy = l.ey + 20, k2 = c.createRadialGradient(x, yy, 1, x, yy, 24); k2.addColorStop(0, `rgba(200,240,255,${0.6 * guc})`); k2.addColorStop(1, 'rgba(90,180,255,0)'); c.save(); c.translate(x, yy); c.scale(1.15, 0.32); c.translate(-x, -yy); c.fillStyle = k2; c.fillRect(x - 26, yy - 26, 52, 52); c.restore(); }
       // göğüsteki mektuplar hızla parlar
-      const gx = J.cx + rx(12, -12, J.a2), gy = J.cy + ry(12, -12, J.a2), g = c.createRadialGradient(gx, gy, 1, gx, gy, 26); g.addColorStop(0, `rgba(190,232,255,${0.16 + 0.4 * h + 0.05 * Math.sin(t * 2.4)})`); g.addColorStop(1, 'rgba(120,200,255,0)'); c.fillStyle = g; c.fillRect(gx - 28, gy - 28, 56, 56); c.globalCompositeOperation = 'source-over';
-      const nm = A.clip ? A.clip.name : ''; if (A.clip && A.clip.hit && A.u > 0.16 && A.u < 0.96) { const l = J.fl; for (let i = 0; i < 3; i++) kyBuz.kiymik(c, l.ex + 8 + 5 * i, l.ey + 13, l.a2 - PI / 2 + 0.5 + 0.2 * i, 15 + 5 * i, 6, i + Math.floor(t * 20), 0.8); }
-      if (/^(idle|idleRelax|idleLook|walk|run|sprint|block)$/.test(nm)) { const u = (t * (/run|sprint/.test(nm) ? 0.9 : 0.33)) % 1; if (u < 0.5) kyBuz.duman(c, J.hx + rx(18 + 26 * u, -17 - 6 * u, J.ax), J.hy + ry(18 + 26 * u, -17 - 6 * u, J.ax), 5 + 16 * u, 1, 0.8 * (1 - u * 2)); } // soğuk nefes
+      const gx = J.cx + rx(14, -9, J.a2), gy = J.cy + ry(14, -9, J.a2), g = c.createRadialGradient(gx, gy, 1, gx, gy, 26); g.addColorStop(0, `rgba(190,232,255,${0.05 + 0.26 * h + 0.03 * Math.sin(t * 2.4)})`); g.addColorStop(1, 'rgba(120,200,255,0)'); c.fillStyle = g; c.fillRect(gx - 28, gy - 28, 56, 56); c.globalCompositeOperation = 'source-over';
+      const nm = A.clip ? A.clip.name : ''; if (A.clip && A.clip.hit && A.u > 0.16 && A.u < 0.96) { const l = J.fl; for (let i = 0; i < 3; i++) kyBuz.kiymik(c, l.ex + 8 + 5 * i, l.ey + 18, l.a2 - PI / 2 + 0.5 + 0.2 * i, 15 + 5 * i, 6, i + Math.floor(t * 20), 0.8); }
+      if (/^(idle|idleRelax|idleLook|walk|run|sprint|block)$/.test(nm)) { const u = (t * (/run|sprint/.test(nm) ? 0.9 : 0.33)) % 1; if (u < 0.5) kyBuz.duman(c, J.hx + rx(18 + 26 * u, -9 - 5 * u, J.ax), J.hy + ry(18 + 26 * u, -9 - 5 * u, J.ax), 5 + 16 * u, 1, 0.8 * (1 - u * 2)); } // soğuk nefes
       c.globalAlpha = 1; c.setTransform(1, 0, 0, 1, 0, 0);
     };
     RIGS.zemheri.P.kp = (pt, J) => { const b = (x, y, dx, dy, ext) => ({ x: J.cx + x, y: J.cy + y, ox: J.cx, oy: J.cy, dx, dy, ext }); if (pt === 'yer') return { x: J.px + 8, y: -14, ox: J.px, oy: J.py, dx: 1, dy: 0, ext: 94 }; if (pt === 'gov') return b(0, -8, 1, 0, 70); if (pt === 'ust') return b(12, -30, 0.4, -0.92, 94); if (pt === 'diz') return { x: J.fl.mx + 8, y: J.fl.my, ox: J.px, oy: J.py, dx: 1, dy: 0, ext: 40 }; return { x: J.fl.ex + 10, y: J.fl.ey, ox: J.px, oy: J.py, dx: 1, dy: 0, ext: 46 }; };

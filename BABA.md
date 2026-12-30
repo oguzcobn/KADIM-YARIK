@@ -43,6 +43,6 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 ## v709 (canlıda) — ALAZ ateş topu onarımı
 - v708'de ALAZ'ın dokunuşluk K ateş topu doğduğu karede siliniyordu (mermide `grav` tanımsız → y = NaN). `grav: 0` verildi. Yeni mermi eklerken `grav` mutlaka yazılmalı.
 
-## ZEMHERİ (29. kahraman, HAZIRLIKTA — oyunda görünmez)
-- Güçler, kayma, animasyon hazır; `ZEM=1` ile yalnız deneme yapısına girer. Gemini beden görselleri ve videosu bekleniyor.
+## v710 (canlıda) — ZEMHERİ (29. kahraman)
+- Buz postacısı: patenle kayar, hız biriktirir. Beden Gemini görsellerinden hazirlik/zemheri_kesici.py ile kesildi.
 - Kaynakları: hazirlik/ klasörü (yama betiği dahil).

@@ -261,7 +261,7 @@ rep("const by = this.player.y - 98;","const by = this.player.y - 140;")
 # Kale ay ışığı figürleri griye yıkıyordu: açık kat yarıya, koyu kat hafif
 rep("g.addColorStop(0, 'rgba(176,212,255,.26)'); g.addColorStop(0.36, 'rgba(120,150,196,.05)'); g.addColorStop(0.62, 'rgba(14,22,42,.12)'); g.addColorStop(1, 'rgba(8,13,28,.46)')","g.addColorStop(0, 'rgba(176,212,255,.11)'); g.addColorStop(0.36, 'rgba(120,150,196,.02)'); g.addColorStop(0.62, 'rgba(14,22,42,.06)'); g.addColorStop(1, 'rgba(8,13,28,.32)')")
 # ---------- SİDRA · YANKI · GPT ----------
-ZEM=os.environ.get('ZEM')=='1' # görselleri gelene kadar yalnız deneme derlemesinde
+ZEM=True
 ZR=lambda f:R(f) if ZEM else ''
 ek("    /* ---------- AŞAMA 22 (V3.0 STAGE 02)",R('ortak.js')+R('sidra.js').replace('__SIDRA_POZ__',R('sidra_poz.json').strip())+R('yanki.js')+R('gpt.js')+R('claude.js').replace('__CLAUDE_POZ__',R('claude_poz.json').strip())+R('alaz.js')+ZR('zemheri.js'))
 rep("J.pr = clamp(g('pr'), ...LIM.pr);","J.pr = clamp(g('pr'), ...(Q.limPr || LIM.pr));")
@@ -314,5 +314,5 @@ if os.path.exists('sr/portre.json'):
     for k,v in json.load(open('sr/portre.json')).items():
         if k in('carmina','barut','boru','sidra','yanki','gpt','claude','alaz','zemheri'):continue
         s,n=re.subn(r"(\n    %s: ')data:image/webp;base64,[^']+'"%k,lambda m:m[1]+"data:image/webp;base64,"+v+"'",s,count=1);assert n==1,k
-open('zem.html' if ZEM else 'kadim.html','w',encoding='utf8').write(s)
-if not ZEM:open(D+'/public/kadim-yarik.html','w',encoding='utf8').write(s);print(len(s)//1024,'KB')
+open('kadim.html','w',encoding='utf8').write(s)
+open(D+'/public/kadim-yarik.html','w',encoding='utf8').write(s);print(len(s)//1024,'KB')
