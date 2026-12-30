@@ -1,0 +1,38 @@
+    {
+      id: 'ebren',
+      name: "EVREN",
+      role: "Billur Ejder · Pençe ve Yıldız Nefesi",
+      universe: "Yıldızlar Arası Boşluk",
+      difficulty: 'Zor',
+      accent: '#B9A2FF',
+      secondary: '#7FE6FF',
+      glow: 'rgba(185, 162, 255, 0.36)',
+      bgGrad: ["#080714", "#2C2352"],
+      stats: { hp: 138, speed: 84, power: 97 },
+      maxHp: 138,
+      moveSpeed: 322,
+      jumpPower: 610,
+      baseDamage: 21,
+      dashCd: 0.95,
+      skill1Cd: 7.5,
+      specialCd: 11.0,
+      ultCd: 24.0,
+      rangedCd: 0.7,
+      meleeDesc: "Silahsız: Yırtan Pençe → kuyruğuyla Akrep İğnesi → İki Pençe Parçalama. Basılı tutunca Süpernova Pençesi. Her isabet halesine bir billur takar.",
+      rangedDesc: "Prizma Işını (K): ağzından ince yıldız ışını. Basılı tutunca Yıldız Nefesi: tuşu bırakana kadar gökkuşağı ışını püskürtür.",
+      specialName: "Billur Kafes",
+      specialShort: "Yeri döver: dev kristaller fışkırır, düşmanı hapseder, pullarını sertleştirir.",
+      passiveName: "Yedi Billur",
+      passiveDesc: "Her vuruş halesine bir billur takar. Yedisi dolunca sıradaki ışın prizmadan geçer gibi yediye bölünür. İkinci kez zıplar, zıplamayı basılı tutunca dokunaçlarıyla süzülür.",
+      skills: [
+        { key: 'Q', name: "Ayna Yarığı", short: "Uzayı cam gibi kırar, düşmanın yanından pençeyle çıkar", cd: 7.5, icon: 'shadowStep' },
+        { key: 'F', name: "Billur Kafes", short: "Kristaller hapseder, sonra patlar; 4 sn daha az hasar alır", cd: 11.0, icon: 'titanFortress' },
+        { key: 'R', name: "Evren Açılıyor", short: "Kara delik açılır, herkesi içine çeker; yıldız nefesi göğü biçer", cd: 24.0, icon: 'aegisBeam', isUlt: true }
+      ],
+      quotes: ["Dünyalarınız sırtımda birer puldu.", "Kırılan camın ardında ben vardım.", "Işık benden geçer, sen geçemezsin.", "Bir pulum daha düştü. Seninki mi?"],
+      combos: [
+        { dur: 0.29, reach: 92, height: 70, dmgMult: 1.0, lunge: 130, kbX: 190, kbY: -60, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.36, reach: 122, height: 78, dmgMult: 1.16, lunge: 90, kbX: 240, kbY: -160, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.5, reach: 108, height: 90, dmgMult: 1.78, lunge: 140, kbX: 300, kbY: 240, hitStop: 0.03, type: 'seismicSlam' }
+      ]
+    },

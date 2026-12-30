@@ -53,3 +53,5 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 
 ## v712 (canlıda) — TULPAR (31. kahraman)
 - Kanatlı alp: buz kılıcı, iki eklemli mekanik kanat (3 zıplama + süzülme), K yılan rünü / basılı rün tuzağı, Q bozkır kurdu, F kanat fırtınası, R üç ata. Üç Emanet nişanları. Kurt ve at ruhları videosundan maskelendi (hazirlik/tulpar_kesici.py).
+
+- 2026-12-30: 32. kahraman EVREN (kod kimligi: ebren), billur ejder. Kaynaklar hazirlik/ebren*. Site yayini bekliyor.

@@ -263,7 +263,7 @@ rep("g.addColorStop(0, 'rgba(176,212,255,.26)'); g.addColorStop(0.36, 'rgba(120,
 # ---------- SİDRA · YANKI · GPT ----------
 ZEM=True
 ZR=lambda f:R(f) if ZEM else ''
-ek("    /* ---------- AŞAMA 22 (V3.0 STAGE 02)",R('ortak.js')+R('sidra.js').replace('__SIDRA_POZ__',R('sidra_poz.json').strip())+R('yanki.js')+R('gpt.js')+R('claude.js').replace('__CLAUDE_POZ__',R('claude_poz.json').strip())+R('alaz.js')+ZR('zemheri.js')+R('poyraz.js')+R('tulpar.js'))
+ek("    /* ---------- AŞAMA 22 (V3.0 STAGE 02)",R('ortak.js')+R('sidra.js').replace('__SIDRA_POZ__',R('sidra_poz.json').strip())+R('yanki.js')+R('gpt.js')+R('claude.js').replace('__CLAUDE_POZ__',R('claude_poz.json').strip())+R('alaz.js')+ZR('zemheri.js')+R('poyraz.js')+R('tulpar.js')+R('ebren.js'))
 rep("J.pr = clamp(g('pr'), ...LIM.pr);","J.pr = clamp(g('pr'), ...(Q.limPr || LIM.pr));")
 for h,prof,muz,un,un2,gb,gb2,vo,yer in(
  ('sidra',"k: 'vanguard', spd: 1.02, wDrop: 4, dip: 4, restStyle: 'plant', lbl: 'Kubbe ölçümcüsü'",'light','Kubbenin Son Ölçüsü','Last Measure of the Dome','Yıkılan Kubbenin Hesabı','Reckoning of the Dome','Kubbe çöktü. Hatayı bulmak için elinde yalnızca bir pergel kaldı. Sidra Kors!','Askıdaki Şehirler'),
@@ -272,7 +272,8 @@ for h,prof,muz,un,un2,gb,gb2,vo,yer in(
  ('claude',"k: 'agile', spd: 0.96, wDrop: 0, dip: 2, restStyle: 'plant', lbl: 'Kantarcı'",'wind','Boş Kefenin Hesabı','Account of the Empty Pan','Terazan’ın Denk Kefesi','The Level Scales of Terazan','Ağırlığını şehrine bıraktı. Şimdi herkesi tek tek tartacak. Claude!','Asılı Çarşı'),
  ('alaz',"k: 'agile', spd: 0.94, wDrop: 0, dip: 4, restStyle: 'crouch', lbl: 'Yangın gözcüsü'",'fire','Kulenin Son Ateşi','Last Fire of the Tower','İçinde Yanan Şehir','The City Within','Bir şehrin yangınını içine çekti. Gökyüzü tutuşuyor. Alaz!','Kül Kulesi'))+((('zemheri',"k: 'agile', spd: 0.88, wDrop: 0, dip: 4, restStyle: 'crouch', lbl: 'Göl postacısı'",'ice','Teslim Edilmeyen Mektup','The Undelivered Letter','Buzun Altındaki Işık','Light Beneath the Ice','Göl onu aldı, sonra geri verdi. Çantasında hâlâ mektuplar var. Zemheri!','Kırık Göl'),
  ('poyraz',"k: 'vanguard', spd: 1.0, wDrop: 2, dip: 3, restStyle: 'plant', lbl: 'Gök korsanı'",'light','Kırk Kişilik Halat','The Rope of Forty','Seher Çanı','The Bell of Seher','Gemisini fırtınada yitirdi. Şimdi fırtınanın kendisi oldu. Kaptan Poyraz!','Yıldız Denizi'),
- ('tulpar',"k: 'agile', spd: 0.96, wDrop: 2, dip: 3, restStyle: 'crouch', lbl: 'Kanatlı alp'",'wind','Kuleden Atlayan','The One Who Leapt','İkinci Çift Kanat','The Second Pair of Wings','Kuleden atladı, düşmedi. Yanında üç ata uçuyor. Tulpar!','Kuleler Şehri')) if ZEM else ()):
+ ('tulpar',"k: 'agile', spd: 0.96, wDrop: 2, dip: 3, restStyle: 'crouch', lbl: 'Kanatlı alp'",'wind','Kuleden Atlayan','The One Who Leapt','İkinci Çift Kanat','The Second Pair of Wings','Kuleden atladı, düşmedi. Yanında üç ata uçuyor. Tulpar!','Kuleler Şehri'),
+ ('ebren',"k: 'colossus', spd: 0.98, wDrop: 0, dip: 6, restStyle: 'crouch', lbl: 'Billur ejder'",'light','Bütün Dünyaların Ejderi','Dragon of All Worlds','Dökülen Pullar','The Fallen Scales','Gök onun sırtında dönerdi. Yarık onu uyandırdı. Evren!','Yıldızlar Arası Boşluk')) if ZEM else ()):
     ek("    for (const k in RIGS) { const im = new Image();","    RIGS.%s = "%h+R('atlas_%s.json'%h).strip()+";\n")
     ek("        boru: { k: 'agile', spd: 0.92,","        %s: { %s },\n"%(h,prof))
     i=s.index("      id: 'boru',\n");i=s.rindex("    {\n",0,i);s=s[:i]+R(h+'_char.js')+s[i:]
@@ -286,16 +287,16 @@ for h,prof,muz,un,un2,gb,gb2,vo,yer in(
         ek("if (hero.id === 'boru') { this.boruSkill(p, '%s', %s); }"%(k,m_),"if (hero.id === '%s') { this.%sSkill(p, '%s', %s); } else "%(h,h,k,m_))
     ek("if (hero.id === 'boru') this.boruTick(p, dt); else","if (hero.id === '%s') this.%sTick(p, dt); else "%(h,h))
     ek("boru:'Sınır Karakolu',","%s:'%s',"%(h,yer))
-ek("    // BÖRÜ: G3 (mermi,",R('yeni_skill.js')+R('claude_skill.js')+R('alaz_skill.js')+ZR('zemheri_skill.js')+R('poyraz_skill.js')+R('tulpar_skill.js'))
-ek("      if ((hero.id === 'wallace' || hero.id === 'kedikral') && !fromClone) { p.rangedCd","      if (/^(sidra|yanki|gpt|claude|alaz|zemheri|poyraz|tulpar)$/.test(hero.id) && !fromClone) { p.rangedCd = hero.rangedCd; if (!/^(alaz|zemheri|poyraz|tulpar)$/.test(hero.id)) p.kyOz = ['throw', 4]; this[hero.id + 'Skill'](p, 'e', 1); return; }\n")
+ek("    // BÖRÜ: G3 (mermi,",R('yeni_skill.js')+R('claude_skill.js')+R('alaz_skill.js')+ZR('zemheri_skill.js')+R('poyraz_skill.js')+R('tulpar_skill.js')+R('ebren_skill.js'))
+ek("      if ((hero.id === 'wallace' || hero.id === 'kedikral') && !fromClone) { p.rangedCd","      if (/^(sidra|yanki|gpt|claude|alaz|zemheri|poyraz|tulpar|ebren)$/.test(hero.id) && !fromClone) { p.rangedCd = hero.rangedCd; if (!/^(alaz|zemheri|poyraz|tulpar|ebren)$/.test(hero.id)) p.kyOz = ['throw', 4]; this[hero.id + 'Skill'](p, 'e', 1); return; }\n")
 ek("      if (p.hero.id === 'wallace') return 1 + 0.4","      if (p.hero.id === 'yanki') return p.yaRez >= 50 ? 1.12 : p.yaRez >= 25 ? 1 : 0.85;\n")
-ek("      if (/^(wallace|kedikral)$/.test(p.hero.id) && !(p.perfectDodgeWindow","      if (/^(yanki|gpt|claude)$/.test(p.hero.id) && !(p.perfectDodgeWindow > 0) && !p.blocking) dmg = this.yeHasar(p, dmg);\n")
+ek("      if (/^(wallace|kedikral)$/.test(p.hero.id) && !(p.perfectDodgeWindow","      if (/^(yanki|gpt|claude)$/.test(p.hero.id) && !(p.perfectDodgeWindow > 0) && !p.blocking) dmg = this.yeHasar(p, dmg);\n      if (p.hero.id === 'ebren' && !p.blocking) dmg = this.ejHasar(p, dmg);\n")
 rep("        if (p.hero.id === 'yeniceri') this.registerYeniceriHit(p); else","        if (/^(sidra|yanki|gpt|claude)$/.test(p.hero.id)) this.yeVurus(p, e); else if (p.hero.id === 'yeniceri') this.registerYeniceriHit(p); else")
-rep("      } else if (v.kind === 'boDunya') {","      } else "+R('yeni_vfx.js').rstrip().rsplit('}',1)[0].rstrip()+"\n      } else "+R('claude_vfx.js').rstrip().rsplit('}',1)[0].rstrip()+"\n      } else "+R('alaz_vfx.js').rstrip().rsplit('}',1)[0].rstrip()+("\n      } else "+R('zemheri_vfx.js').rstrip().rsplit('}',1)[0].rstrip()+"\n      } else "+R('poyraz_vfx.js').rstrip().rsplit('}',1)[0].rstrip()+"\n      } else "+R('tulpar_vfx.js').rstrip().rsplit('}',1)[0].rstrip())+"\n      } else if (v.kind === 'boDunya') {")
-rep("pr.kind === 'fitilBomba' || pr.kind === 'capa'","pr.kind === 'fitilBomba' || pr.kind === 'capa' || pr.kind === 'gpSu' || pr.kind === 'clDirhem' || pr.kind === 'alTop' || pr.kind === 'zeMek' || pr.kind === 'zeKiy' || pr.kind === 'poTop' || pr.kind === 'poDalga' || pr.kind === 'tuYilan' || pr.kind === 'tuTuy'")
+rep("      } else if (v.kind === 'boDunya') {","      } else "+R('yeni_vfx.js').rstrip().rsplit('}',1)[0].rstrip()+"\n      } else "+R('claude_vfx.js').rstrip().rsplit('}',1)[0].rstrip()+"\n      } else "+R('alaz_vfx.js').rstrip().rsplit('}',1)[0].rstrip()+("\n      } else "+R('zemheri_vfx.js').rstrip().rsplit('}',1)[0].rstrip()+"\n      } else "+R('poyraz_vfx.js').rstrip().rsplit('}',1)[0].rstrip()+"\n      } else "+R('tulpar_vfx.js').rstrip().rsplit('}',1)[0].rstrip()+"\n      } else "+R('ebren_vfx.js').rstrip().rsplit('}',1)[0].rstrip())+"\n      } else if (v.kind === 'boDunya') {")
+rep("pr.kind === 'fitilBomba' || pr.kind === 'capa'","pr.kind === 'fitilBomba' || pr.kind === 'capa' || pr.kind === 'gpSu' || pr.kind === 'clDirhem' || pr.kind === 'alTop' || pr.kind === 'zeMek' || pr.kind === 'zeKiy' || pr.kind === 'poTop' || pr.kind === 'poDalga' || pr.kind === 'tuYilan' || pr.kind === 'tuTuy' || pr.kind === 'ejIsin'")
 rep("              if (p) this.registerYeniceriHit(p);\n              if (typeof pr.pierceLeft","              if (p) this.registerYeniceriHit(p);\n              if (pr.degdi) pr.degdi(e);\n              if (typeof pr.pierceLeft")
 rep("    triggerSpecial(p) {\n      const hero = p.hero;\n","    triggerSpecial(p) {\n      const hero = p.hero;\n      if (hero.id === 'claude' && p.clT) { this.clTetik(p); return; }\n")
-rep("    } else if (pr.kind === 'boMermi') { ctx.rotate","    } else "+R('yeni_pr.js').strip().rsplit('}',1)[0].rstrip()+"\n    } else "+R('alaz_pr.js').strip().rsplit('}',1)[0].rstrip()+("\n    } else "+R('zemheri_pr.js').strip().rsplit('}',1)[0].rstrip()+"\n    } else "+R('poyraz_pr.js').strip().rsplit('}',1)[0].rstrip()+"\n    } else "+R('tulpar_pr.js').strip().rsplit('}',1)[0].rstrip())+"\n    } else if (pr.kind === 'boMermi') { ctx.rotate")
+rep("    } else if (pr.kind === 'boMermi') { ctx.rotate","    } else "+R('yeni_pr.js').strip().rsplit('}',1)[0].rstrip()+"\n    } else "+R('alaz_pr.js').strip().rsplit('}',1)[0].rstrip()+("\n    } else "+R('zemheri_pr.js').strip().rsplit('}',1)[0].rstrip()+"\n    } else "+R('poyraz_pr.js').strip().rsplit('}',1)[0].rstrip()+"\n    } else "+R('tulpar_pr.js').strip().rsplit('}',1)[0].rstrip()+"\n    } else "+R('ebren_pr.js').strip().rsplit('}',1)[0].rstrip())+"\n    } else if (pr.kind === 'boMermi') { ctx.rotate")
 # ALAZ: serbest uçuş
 rep("name = Q.kafa; // yüz ifadesi","name = Q.kafa; // yüz ifadesi\n      if (Q.degis && Q.degis[name]) name = Q.degis[name]; // el hali")
 rep("if (e.kyGlide && CLIPS.glide) { n.name = 'glide'; return n; }","if (e.kyGlide && CLIPS.glide) { n.name = e.alHiz && CLIPS.ucus ? 'ucus' : 'glide'; return n; }")
@@ -303,7 +304,7 @@ rep("p.mistTimer <= 0 && !(p.kyEagle > 0)) {\n        p.vy *= Math.pow(0.42","p.
 rep("if (p.dashTimer <= 0 && p.mistTimer <= 0 && !(p.kyEagle > 0) && !p.climbing &&","if (p.dashTimer <= 0 && p.mistTimer <= 0 && !(p.kyEagle > 0) && !p.alG && !p.climbing &&")
 rep("(p.kyEagle > 0 ? 1.35 : p.kyGlide ? 1.1 : 1)","(p.kyEagle > 0 ? 1.35 : p.alUc ? 1.3 : p.kyGlide ? 1.1 : 1)")
 rep("!p.wallSlideDir && !(p.kyEagle > 0) && p.vy > -260 && p.vy < 560) p.vy = 560;","!p.wallSlideDir && !(p.kyEagle > 0) && !p.alUc && p.vy > -260 && p.vy < 560) p.vy = 560;")
-rep("        if (/^(sidra|yanki|gpt|claude)$/.test(p.hero.id)) this.yeVurus(p, e);","        if (p.hero.id === 'poyraz') this.poVurus(p, e); else if (p.hero.id === 'tulpar') this.tuVurus(p, e); if (/^(sidra|yanki|gpt|claude)$/.test(p.hero.id)) this.yeVurus(p, e);")
+rep("        if (/^(sidra|yanki|gpt|claude)$/.test(p.hero.id)) this.yeVurus(p, e);","        if (p.hero.id === 'poyraz') this.poVurus(p, e); else if (p.hero.id === 'tulpar') this.tuVurus(p, e); else if (p.hero.id === 'ebren') this.ejVurus(p, e); if (/^(sidra|yanki|gpt|claude)$/.test(p.hero.id)) this.yeVurus(p, e);")
 assert s.count("hero.id === 'deagle' ? 3 : 2")==2;s=s.replace("hero.id === 'deagle' ? 3 : 2","/^(deagle|tulpar)$/.test(hero.id) ? 3 : 2")
 # ZEMHERİ: kayma, buz basamağı, keskin bıçak
 rep("          if (pCount >= 6) break;\n","          if (pCount >= 6) break;\n          if (pr.kind === 'zeMek' || pr.kind === 'zeKiy') { if (!game._zeIsik || game._zeIsik !== game.time) { game._zeIsik = game.time; pushLight(pr.x, pr.y, 80, '120, 195, 250', 0.2); } continue; }\n")
@@ -316,7 +317,7 @@ import re,json
 rep("  const HERO_HD_PORTRAITS = new Proxy(","  window.kyHdYol = (id) => (window.KY_HD && window.KY_HD[id]) || (location.protocol === 'file:' ? '' : './assets/hd/' + id + '.webp'); // keskin görseller; dosyadan açınca gömülü olanlar kalır\n  const HERO_HD_PORTRAITS = new Proxy(")
 if os.path.exists('sr/portre.json'):
     for k,v in json.load(open('sr/portre.json')).items():
-        if k in('carmina','barut','boru','sidra','yanki','gpt','claude','alaz','zemheri','poyraz','tulpar'):continue
+        if k in('carmina','barut','boru','sidra','yanki','gpt','claude','alaz','zemheri','poyraz','tulpar','ebren'):continue
         s,n=re.subn(r"(\n    %s: ')data:image/webp;base64,[^']+'"%k,lambda m:m[1]+"data:image/webp;base64,"+v+"'",s,count=1);assert n==1,k
 open('kadim.html','w',encoding='utf8').write(s)
 open(D+'/public/kadim-yarik.html','w',encoding='utf8').write(s);print(len(s)//1024,'KB')
