@@ -323,5 +323,9 @@ if os.path.exists('sr/portre.json'):
     for k,v in json.load(open('sr/portre.json')).items():
         if k in('carmina','barut','boru','sidra','yanki','gpt','claude','alaz','zemheri','poyraz','tulpar','ebren','vakit','samyeli','zigana','studyo'):continue
         s,n=re.subn(r"(\n    %s: ')data:image/webp;base64,[^']+'"%k,lambda m:m[1]+"data:image/webp;base64,"+v+"'",s,count=1);assert n==1,k
+# seçim ekranı mini görselleri: tek stil (yk/mini.py üretir)
+rep("im.src=HERO_HD_PORTRAITS[hero.id]||'';name.textContent","im.src=KY_MINI[hero.id]||HERO_HD_PORTRAITS[hero.id]||'';if(KY_MINI[hero.id])im.className='kyMini';name.textContent")
+rep("  window.kyHdYol = (id) =>","  const KY_MINI = window.KY_MINI = "+open('/home/claude/ky/mini.json').read()+"; // seçim ekranı mini görselleri\n  window.kyHdYol = (id) =>")
+rep("#kyCast .kyList img{width:100%;height:100%;object-fit:cover;object-position:center 23%}","#kyCast .kyList img{width:100%;height:100%;object-fit:cover;object-position:center 23%}\n#kyCast .kyList img.kyMini{object-position:center 30%}")
 open('kadim.html','w',encoding='utf8').write(s)
 open(D+'/public/kadim-yarik.html','w',encoding='utf8').write(s);print(len(s)//1024,'KB')
