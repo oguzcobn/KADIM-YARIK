@@ -46,3 +46,7 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 ## v710 (canlıda) — ZEMHERİ (29. kahraman)
 - Buz postacısı: patenle kayar, hız biriktirir. Beden Gemini görsellerinden hazirlik/zemheri_kesici.py ile kesildi.
 - Kaynakları: hazirlik/ klasörü (yama betiği dahil).
+
+## v711 (yayınlanmadı) — KAPTAN POYRAZ (30. kahraman) + yıldızsız videolar
+- Gök korsanı: şimşekli pala, çakmaklı tabanca (K / basılı Dolu Namlu), YÜK 0-5, Q kanca, F çember, R hayalet gemi. Kaynaklar hazirlik/poyraz*.
+- 23 karakter videosu ve kapak karesinden Gemini'nin küçük yıldızı kaldırıldı (hazirlik/yildiz_sil.py, ters saydamlık).

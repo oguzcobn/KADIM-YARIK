@@ -1,0 +1,38 @@
+    {
+      id: 'poyraz',
+      name: "KAPTAN POYRAZ",
+      role: "Gök Korsanı · Şimşekli Pala ve Tabanca",
+      universe: "Yıldız Denizi",
+      difficulty: 'Orta',
+      accent: '#5AB0FF',
+      secondary: '#B4232F',
+      glow: 'rgba(90, 176, 255, 0.36)',
+      bgGrad: ["#070A1C", "#1B2F63"],
+      stats: { hp: 118, speed: 88, power: 90 },
+      maxHp: 118,
+      moveSpeed: 305,
+      jumpPower: 620,
+      baseDamage: 20,
+      dashCd: 0.95,
+      skill1Cd: 7.0,
+      specialCd: 10.0,
+      ultCd: 22.0,
+      rangedCd: 0.55,
+      meleeDesc: "Şimşekli pala: Çapraz Yarma → Ters Kesik → Sıçrayan Yarma. Basılı tutunca Fırtına Yayı: tam dönüşlü şimşek kesiği.",
+      rangedDesc: "Çakmaklı tabanca (K): çarptığı düşmandan yakındaki ikisine şimşek atlar. Basılı tutunca Dolu Namlu: biriken bütün YÜK tek atışta boşalır, geri tepmesi onu da iter.",
+      specialName: "Fırtına Çemberi",
+      specialShort: "Palayla çizilen şimşek çemberi, sonunda iki yana giden dalga.",
+      passiveName: "Paratoner",
+      passiveDesc: "Her isabet palaya bir YÜK toplar, en çok beş. Yük dolunca sıradaki pala vuruşu gökten yıldırım indirir ve yakındaki düşmanlara atlar.",
+      skills: [
+        { key: 'Q', name: "Borda Kancası", short: "Halatlı kanca: düşmanı yanına çeker, ağır olana kendini çeker", cd: 7.0, icon: 'spearRain' },
+        { key: 'F', name: "Fırtına Çemberi", short: "Şimşek çemberi, mermi kırma, iki yana dalga", cd: 10.0, icon: 'thousandCuts' },
+        { key: 'R', name: "Hayalet Gemi", short: "Kayıp gemisi gökten geçer, üç borda ateşi açar", cd: 22.0, icon: 'meteor', isUlt: true }
+      ],
+      quotes: ["Rüzgâr bizden yana!", "Gemim nerede, bir tek onu söyle.", "Fırtınaya pala çektim ben.", "Borda ateşi, hazır ol!"],
+      combos: [
+        { dur: 0.27, reach: 96, height: 66, dmgMult: 1.0, lunge: 120, kbX: 180, kbY: -60, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.32, reach: 98, height: 78, dmgMult: 1.12, lunge: 110, kbX: 190, kbY: -170, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.48, reach: 104, height: 90, dmgMult: 1.7, lunge: 140, kbX: 260, kbY: 220, hitStop: 0.03, type: 'seismicSlam' }
+      ]
+    },
