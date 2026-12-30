@@ -67,3 +67,4 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 - 2026-12-30: 10 yeni dusman tasarlandi (hazirlik/dusman10/veri.py: hikaye, ozellik, promptlar). Gorseller kullanicidan bekleniyor: her dusman icin 3 gorsel (tam boy, govde+silah 4x2, kol-bacak tek sira).
 - v720: ANKA (37. kahraman) — ateş kuşu motoru kyAnka, alev kurdelesi, anka inişi/köz ağı, yeniden doğuş, küllerinden dirilme (60 sn).
 - (yayında değil) Yeni düşman motoru YD: ZANGOÇ, VİTRAY, KUKLACI (Gotik Kale), ARICI, SÜLÜK HEKİMİ (Zehirli Orman). Yeni düşman eklemek: yeni_dusman_kes.py'ye kesim, yeni_dusman.js'te T/IS/TB/POZ/ai/liste.
+- (yayında değil) 10 yeni düşmanın tamamı YD motorunda: + Heykeltıraş, Zıpkıncı (Buzul), Kâtip, Mıknatıs, Hokkabaz (Çoklu Evren).
