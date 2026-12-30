@@ -57,3 +57,5 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 - 2026-12-30: 32. kahraman EVREN (kod kimligi: ebren), billur ejder. Kaynaklar hazirlik/ebren*. v714 ile yayinda.
 
 - 2026-12-30: 33. kahraman MUVAKKİT (kod kimligi: vakit), zaman bükücü. v714 ile EVREN ve yeni SİDRA/YANKI videolariyla birlikte yayinlandi.
+
+- 2026-12-30: 34. kahraman SAMYELİ (col gezgini) ve yeni CLAUDE/GPT videolari kaynakta. Site yayini bekliyor.

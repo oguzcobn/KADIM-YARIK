@@ -1,0 +1,38 @@
+    {
+      id: 'samyeli',
+      name: "SAMYELİ",
+      role: "Çöl Gezgini · Uzun Pala ve Kum",
+      universe: "Batık Çöl Şehri",
+      difficulty: 'Orta',
+      accent: '#F0A94A',
+      secondary: '#5C7FB0',
+      glow: 'rgba(240, 169, 74, 0.34)',
+      bgGrad: ["#1A1410", "#6B4420"],
+      stats: { hp: 108, speed: 97, power: 87 },
+      maxHp: 108,
+      moveSpeed: 336,
+      jumpPower: 635,
+      baseDamage: 19,
+      dashCd: 0.75,
+      skill1Cd: 7.0,
+      specialCd: 10.0,
+      ultCd: 23.0,
+      rangedCd: 0.58,
+      meleeDesc: "Uzun pala: Kum Biçen → dönerek süpürme → taklalı indirme. Basılı tutunca Kızgın Hilal. Koşarken eğilince kumda kayar, önüne geleni biçip geçer.",
+      rangedDesc: "Kum Hilali (K): havayı biçen kum yayı. Basılı tutunca Girdap Pala: palasını fırlatır, pala düşmanların arasında dönüp eline gelir.",
+      specialName: "Kumul Sörfü",
+      specialShort: "Yerden kumul kaldırır, üstünde kayar: dalga düşmanları önüne katar, sonunda patlar.",
+      passiveName: "Beş Esinti",
+      passiveDesc: "Kayma, takla, atılma ve çift zıplama birer esinti kazandırır. Her esinti hızını ve hasarını artırır; darbe yiyince iki esinti kaybeder. Zıplamayı basılı tutunca atkısıyla süzülür.",
+      skills: [
+        { key: 'Q', name: "Serap", short: "Kuma karışır, üç serap üç yandan keser; kendisi son düşmanın yanında belirir", cd: 7.0, icon: 'thousandCuts' },
+        { key: 'F', name: "Kumul Sörfü", short: "Kum dalgasının üstünde kayar, düşmanları sürükler", cd: 10.0, icon: 'tectonicCrush' },
+        { key: 'R', name: "Samyeli", short: "Dev hortum kopar, gökyüzü tutuşur; kızgın bir hilal her şeyi biçer", cd: 23.0, icon: 'magmaRift', isUlt: true }
+      ],
+      quotes: ["Rüzgâr değişti. Kaç istersen.", "Kum her şeyi gömer. Beni gömemedi.", "Şehir hâlâ aşağıda. Ben yukarıdayım.", "Bir takla daha, sonra konuşuruz."],
+      combos: [
+        { dur: 0.28, reach: 104, height: 66, dmgMult: 1.0, lunge: 130, kbX: 180, kbY: -60, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.36, reach: 106, height: 82, dmgMult: 1.14, lunge: 120, kbX: 180, kbY: -220, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.54, reach: 110, height: 96, dmgMult: 1.75, lunge: 170, kbX: 260, kbY: 240, hitStop: 0.03, type: 'seismicSlam' }
+      ]
+    },
