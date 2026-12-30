@@ -63,3 +63,4 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 - 2026-12-30: 36. kahraman STUDIO-01 (koruma robotu, plazma tufegi) kaynakta. Site: v716.
 - 2026-12-30: Secim ekranindaki 36 mini gorsel tek stile gecti (hazirlik/mini_gorsel.py). Yeni kahraman eklenince bu betige bir satir ekle. Site: v717.
 - 2026-12-30: Yeni vektor logo (public/assets/logo, hazirlik/logo.py) ana menude; yeni BABA kapagi (hazirlik/kapak.py). Site: v718.
+- 2026-12-30: Acilis animasyonu (hazirlik/acilis.js, katmanlar: katman.py). Oturumda bir kez oynar, menudeki logoya tiklayinca tekrar. Site: v719. BABA'da js/oyunlar.js degisirse js/loader.js icindeki ?v= de artirilmali.
