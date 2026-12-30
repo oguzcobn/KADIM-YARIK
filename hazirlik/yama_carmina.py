@@ -338,8 +338,8 @@ rep("im.src=HERO_HD_PORTRAITS[hero.id]||'';name.textContent","im.src=KY_MINI[her
 rep("  window.kyHdYol = (id) =>","  const KY_MINI = window.KY_MINI = "+open('/home/claude/ky/mini.json').read()+"; // seçim ekranı mini görselleri\n  window.kyHdYol = (id) =>")
 rep("#kyCast .kyList img{width:100%;height:100%;object-fit:cover;object-position:center 23%}","#kyCast .kyList img{width:100%;height:100%;object-fit:cover;object-position:center 23%}\n#kyCast .kyList img.kyMini{object-position:center 30%}")
 # görsel parçalı yeni düşmanlar
-_yd=json.dumps({k:json.load(open(f'/home/claude/ky/atlas_{k}.json'))['parts'] for k in('zangoc','vitray','kuklaci','arici','suluk','heykeltiras','zipkinci','katip','miknatis','hokkabaz','jeod','kul','sol','lev','jeod_fx','kul_fx','sol_fx','lev_fx','urazgan','ece','kervan','akboynuz','terazi')},separators=(',',':'))
-rep("  const Hikaye = {",open('/home/claude/ky/yeni_dusman.js',encoding='utf8').read().replace('__YD_ATLAS__',_yd)+open('/home/claude/ky/boss_yeni.js',encoding='utf8').read()+open('/home/claude/ky/boss_yeni2.js',encoding='utf8').read()+'  YB.bagla();\n'+"  const Hikaye = {")
+_yd=json.dumps({k:json.load(open(f'/home/claude/ky/atlas_{k}.json'))['parts'] for k in('zangoc','vitray','kuklaci','arici','suluk','heykeltiras','zipkinci','katip','miknatis','hokkabaz','jeod','kul','sol','lev','jeod_fx','kul_fx','sol_fx','lev_fx','urazgan','ece','kervan','akboynuz','terazi','bingoz','kara','gece','boyunsuz','cene','bingoz_fx','kara_fx','gece_fx','boyunsuz_fx','cene_fx')},separators=(',',':'))
+rep("  const Hikaye = {",open('/home/claude/ky/yeni_dusman.js',encoding='utf8').read().replace('__YD_ATLAS__',_yd)+open('/home/claude/ky/boss_yeni.js',encoding='utf8').read()+open('/home/claude/ky/boss_yeni2.js',encoding='utf8').read()+open('/home/claude/ky/boss_yeni3.js',encoding='utf8').read()+'  YB.bagla();\n'+"  const Hikaye = {")
 rep("  window.KadimAnim = { sd:","  window.KadimAnim = { yd: YD, ozel: Ozel, sd:")
 rep("const ad = oz[(waveNum + i) % 2]","const ad = oz[(waveNum + i) % oz.length]")
 # yeni bosslar
@@ -353,11 +353,16 @@ rep("  const BOSS_CINEMATICS = {","""  const BOSS_CINEMATICS = {
     ece: { chapter: 'BATIK KATEDRAL', kicker: 'DOKUZ BORU NEFES ALDI', quote: '“Sus ve dinle. Sıradaki nota sensin.”', style: 'yb', dur: 2.8, rgb: '150, 70, 70', accent: '#FF7F78' },
     kervan: { chapter: 'KAYIP KUM YOLU', kicker: 'FENERLER KUMUN ALTINDA YÜRÜYOR', quote: '“Binin, sizi eve götüreyim.”', style: 'yb', dur: 2.8, rgb: '160, 60, 30', accent: '#FF4B34' },
     akboynuz: { chapter: 'BAHARIN SON DALI', kicker: 'ORMAN AYAĞA KALKTI', quote: '“Bahar bende saklı. Onu almak için önce üşümelisin.”', style: 'yb', dur: 2.8, rgb: '80, 116, 146', accent: '#BFE8FF' },
-    terazi: { chapter: 'SON MAHKEME', kicker: 'KEFELER SENİ BEKLİYOR', quote: '“Pişmanlığını tarttım. Yetmedi.”', style: 'yb', dur: 2.8, rgb: '130, 108, 72', accent: '#F0CF94' },""")
+    terazi: { chapter: 'SON MAHKEME', kicker: 'KEFELER SENİ BEKLİYOR', quote: '“Pişmanlığını tarttım. Yetmedi.”', style: 'yb', dur: 2.8, rgb: '130, 108, 72', accent: '#F0CF94' },
+    bingoz: { chapter: 'GÖĞÜN BOŞ KAPISI', kicker: 'BÜTÜN GÖZLER SANA DÖNDÜ', quote: '“Bin yıl baktım. Kapının arkasında kimse yoktu.”', style: 'yb', dur: 2.8, rgb: '150, 134, 86', accent: '#FFF0B8' },
+    kara: { chapter: 'DURAĞI OLMAYAN HAT', kicker: 'UZAKTAN BİR DÜDÜK DUYULDU', quote: '“Son durak sensin.”', style: 'yb', dur: 2.8, rgb: '160, 72, 22', accent: '#FF7A22' },
+    gece: { chapter: 'YILDIZSIZ TERZİHANE', kicker: 'TAVANDAN BİR İP SARKTI', quote: '“Kıpırdama. Ölçünü alıyorum.”', style: 'yb', dur: 2.8, rgb: '106, 66, 160', accent: '#B07BFF' },
+    boyunsuz: { chapter: 'KIRAĞI MEYDANI', kicker: 'SİSİN İÇİNDEN NAL SESLERİ', quote: '“Listemde adın var. Mürekkebi hâlâ ıslak.”', style: 'yb', dur: 2.8, rgb: '46, 112, 156', accent: '#4CC3FF' },
+    cene: { chapter: 'KÖYÜN ALTINDAKİ KUYU', kicker: 'KUYU DİLEĞİNİ DUYDU', quote: '“Bir dilek at. Sonra kendini at.”', style: 'yb', dur: 2.8, rgb: '156, 40, 50', accent: '#FF4558' },""")
 rep("const style = e.introStyle || 'meteorDrop';","const style = e.introStyle || 'meteorDrop';\n      if (style === 'yb') YB.giris(this, e, t, dt); else")
 rep("    updateBossAI(b, dt, dx, d, speedMult) {","    updateBossAI(b, dt, dx, d, speedMult) {\n      if (b.oz) return YB.ai(this, b, dt, dx, d, speedMult);")
 s=s.replace("BOSS RUSH · ${this.bossRushIndex + 1} / ${BIOMES.length}","BOSS RUSH · ${this.bossRushIndex + 1} / ${BIOMES.length + YB.SIRA.length}");rep("BOSS RUSH · ${idx + 1} / ${BIOMES.length}","BOSS RUSH · ${idx + 1} / ${BIOMES.length + YB.SIRA.length}")
-rep("if (this.bossRushIndex < BIOMES.length - 1) {","if (this.bossRushIndex < BIOMES.length + YB.SIRA.length - 1) {");rep("'Dört kadim efendi de dize getirildi!'","'On üç efendinin on üçü de dize getirildi!'")
+rep("if (this.bossRushIndex < BIOMES.length - 1) {","if (this.bossRushIndex < BIOMES.length + YB.SIRA.length - 1) {");rep("'Dört kadim efendi de dize getirildi!'","'On sekiz efendinin on sekizi de dize getirildi!'")
 rep("const boss = createBoss(biomeIdx, 1160, GROUND_Y);","const boss = createBoss(waveNum % 6 === 0 ? 4 + (waveNum / 6 - 1) % YB.SIRA.length : biomeIdx, 1160, GROUND_Y);")
 rep("[BOSS] ${b.boss.name}</option>`).join('');","[BOSS] ${b.boss.name}</option>`).join('') + YB.SIRA.map((q, i) => `<option value=\"boss:${4 + i}\">[BOSS] ${YB.B[q].ad}</option>`).join('');")
 rep("this.storyStage = enc.stageIdx || 0;","this.storyStage = (enc.stageIdx || 0) % 4;")
