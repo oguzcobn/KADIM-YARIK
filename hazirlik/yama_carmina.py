@@ -369,5 +369,49 @@ rep("this.storyStage = enc.stageIdx || 0;","this.storyStage = (enc.stageIdx || 0
 for a,b,hp,idx in(("name: 'LORD MALAKOR', title: 'KÜL TAHTININ EFENDİSİ', hp: 780, color: '#F97316', accent: '#FDE047'","name: 'JEOD-TİTAN', title: 'KÜL DAĞININ KALBİ', hp: 2500, color: '#B66BFF', accent: '#B66BFF'",'malakor',4),("name: 'NEXUS OMEGA', title: 'SAAT ÇARKI MİMARI', hp: 860, color: '#F59E0B', accent: '#FEF08A'","name: 'KÜL KUKLACI', title: 'KÖZ KUKLA KRALİÇESİ', hp: 2500, color: '#FF7A2A', accent: '#FF7A2A'",'nexus',5),("name: 'MORVATH', title: 'KARANLIK LABİRENT EFENDİSİ', hp: 890, color: '#A855F7', accent: '#E9D5FF'","name: 'KAPTAN LEVİATHAN', title: 'BATIK KALYON İBLİSİ', hp: 2600, color: '#FF3E7A', accent: '#FF3E7A'",'morvath',7),("name: 'LORD MALAKOR', title: 'ÇAĞLARIN YIKICISI', hp: 960, color: '#F472B6', accent: '#FDE047'","name: 'SOL-KARUN', title: 'BATIK GÜNEŞ İMPARATORU', hp: 2800, color: '#FFD25A', accent: '#FFD25A'",'malakor',6),("name: 'KRAL SKALD', title: 'BUZUL İMPARATORU', hp: 820, color: '#38BDF8', accent: '#E0F2FE'","name: 'AKBOYNUZ', title: 'BOYNUZUNDA ORMAN TAŞIYAN', hp: 2700, color: '#BFE8FF', accent: '#BFE8FF'",'skald',11),("name: 'KRAL SKALD', title: 'BULUT DENİZİ HÜKÜMDARI', hp: 920, color: '#22D3EE', accent: '#FEF08A'","name: 'TERAZİ', title: 'ÜÇ YÜZLÜ SON YARGIÇ', hp: 2800, color: '#F0CF94', accent: '#F0CF94'",'skald',12),("name: 'NEXUS OMEGA', title: 'SONSUZ YARIĞIN TANRISI', hp: 1120, color: '#48D9C5', accent: '#FDE047'","name: 'URAZGAN', title: 'URVAN UYGARLIĞININ SON KRALI', hp: 3200, color: '#6C96FF', accent: '#6C96FF'",'nexus',8)):
     i=s.index(a);assert s.count(a)==1;yeni={4:'jeod',5:'kul',6:'sol',7:'lev',8:'urazgan',11:'akboynuz',12:'terazi'}[idx];s=s[:i]+b+s[i+len(a):];h="id: '"+hp+"', ";j=s.rindex(h,0,i+1);s=s[:j]+"id: '"+yeni+"', "+s[j+len(h):];j=s.index('bossStageIdx: ',i);s=s[:j]+'bossStageIdx: '+str(idx)+s[j+15:]
 rep("yd: YD,","yd: YD, yb: YB,")
+_c='''<style id="kyTelefon">
+/* Telefonda (yatay) sade ekran: bilgiler kenara çekilir, orta alan oyuna kalır */
+@media (max-height:480px) and (orientation:landscape){
+ body.touch-active #screen-game .hud-hero{width:168px!important;padding:3px 7px 3px 4px!important;gap:6px!important;background:rgba(10,15,28,.42)!important;border-color:rgba(214,226,246,.2)!important;top:max(5px,env(safe-area-inset-top))!important}
+ body.touch-active #screen-game .hud-portrait-box{width:30px!important;height:30px!important;flex-basis:30px!important}
+ body.touch-active #screen-game .hud-hero-name,body.touch-active #screen-game .hud-ori-row,body.touch-active #screen-game .hud-bars>*:has(#hud-rpg-xp-text){display:none!important}
+ body.touch-active #screen-game .hud-hero-row{height:0!important;margin:0!important;justify-content:flex-end!important;position:relative;z-index:2}
+ body.touch-active #screen-game .hud-hp-text{position:absolute!important;right:3px;top:0;font-size:9px!important;text-shadow:0 1px 2px #000,0 0 3px #000}
+ body.touch-active #screen-game .hud-bars{gap:2px!important}
+ body.touch-active #screen-game .hud-center{top:max(5px,env(safe-area-inset-top))!important;padding:2px 10px!important;max-width:36vw!important;background:rgba(10,15,28,.36)!important}
+ body.touch-active #screen-game .hud-stage-name,body.touch-active #screen-game .v7-quest-tracker{display:none!important}
+ body.touch-active #screen-game:has(.boss-hud.visible) .hud-center{display:none!important}
+ body.touch-active #screen-game .boss-hud{top:max(5px,env(safe-area-inset-top))!important;width:min(330px,38vw)!important;padding:2px 9px 4px!important;background:rgba(10,15,28,.45)!important}
+ body.touch-active #screen-game .boss-hud .boss-name{font-size:10px!important;line-height:1.3!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ body.touch-active #screen-game .boss-hud .boss-phase-text{font-size:9px!important;white-space:nowrap;flex:none}
+ body.touch-active #screen-game .boss-hp-track{height:7px!important}
+ body.touch-active #screen-game .hud-right{top:calc(max(5px,env(safe-area-inset-top)) + 50px)!important}
+ body.touch-active #screen-game .style-panel{margin-top:0!important;padding:1px 7px!important;background:none!important;display:flex!important;align-items:center;gap:7px;width:auto!important;min-width:0!important;opacity:.9}
+ body.touch-active #screen-game .style-panel .style-rank{font-size:19px!important;line-height:1!important;width:auto!important}
+ body.touch-active #screen-game .style-panel .style-hits{font-size:10px!important;white-space:nowrap}
+ body.touch-active #screen-game .style-panel>*:not(.style-rank):not(.style-hits){display:none!important}
+ body.touch-active #screen-game .ori-minimap-wrap{top:max(5px,env(safe-area-inset-top))!important;opacity:.85}
+ body.touch-active #screen-game .vista-banner{top:calc(max(5px,env(safe-area-inset-top)) + 34px)!important;font-size:11px!important}
+ body.touch-active .dk-not{top:auto!important;bottom:max(10px,env(safe-area-inset-bottom))!important;left:43%!important;width:min(300px,36vw)!important;padding:7px 11px!important;font-size:12px!important;line-height:1.35!important;background:rgba(9,13,24,.8)!important}
+ body.touch-active #v7-toast-stack{top:calc(max(5px,env(safe-area-inset-top)) + 48px)!important;right:max(12px,env(safe-area-inset-right))!important;max-width:190px!important;gap:4px!important}
+ body.touch-active #v7-toast-stack .v7-toast{padding:3px 8px!important;border-left-width:3px!important;background:rgba(9,13,24,.7)!important}
+ body.touch-active #v7-toast-stack .v7-toast:nth-child(n+3),body.touch-active #v7-toast-stack .v7-toast-kicker,body.touch-active #v7-toast-stack .v7-toast-sub{display:none!important}
+ body.touch-active #v7-toast-stack .v7-toast-title{font-size:11px!important;margin:0!important}
+ #modal-relic>*{max-height:96vh!important;padding:10px 16px!important;overflow:auto;width:min(720px,94vw)!important;max-width:none!important;box-sizing:border-box}
+ #modal-relic h2,#modal-relic h3{font-size:18px!important;margin:0 0 2px!important;line-height:1.15!important}
+ #modal-relic p{margin:0 0 6px!important;font-size:12px!important;line-height:1.3!important}
+ #modal-relic .relic-grid{grid-template-columns:repeat(3,1fr)!important;gap:8px!important;margin-top:6px!important}
+ #modal-relic .relic-card{padding:8px!important;min-height:0!important;gap:4px!important}
+ #modal-relic .relic-card *{line-height:1.25!important}
+}
+</style>
+'''
+i=s.rindex('</head>');s=s[:i]+_c+s[i:]
+rep("""      this.vw = Math.max(320, window.innerWidth || 1280);
+      this.vh = Math.max(240, window.innerHeight || 720);""","""      // telefonda oyun alanı daha geniş görünsün: kısa ekranda kamera biraz uzaklaşır
+      const ih = window.innerHeight || 720, iw = window.innerWidth || 1280, uz = iw > ih && ih < 430 ? Math.min(1.25, 430 / ih) : 1;
+      this.vw = Math.max(320, iw * uz);
+      this.vh = Math.max(240, ih * uz);""")
+rep('const factor = pScale <= 1 ? dpr : (1 / pScale);','const factor = (pScale <= 1 ? dpr : (1 / pScale)) / uz;')
 open('kadim.html','w',encoding='utf8').write(s)
 open(D+'/public/kadim-yarik.html','w',encoding='utf8').write(s);print(len(s)//1024,'KB')
