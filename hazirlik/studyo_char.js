@@ -1,0 +1,38 @@
+    {
+      id: 'studyo',
+      name: "STUDIO-01",
+      role: "Koruma Birimi · Plazma Tüfeği",
+      universe: "Düşen Şehir 2050",
+      difficulty: 'Orta',
+      accent: '#7FA6FF',
+      secondary: '#9A6BFF',
+      glow: 'rgba(127, 166, 255, 0.34)',
+      bgGrad: ["#0B0F1E", "#33407A"],
+      stats: { hp: 118, speed: 91, power: 92 },
+      maxHp: 118,
+      moveSpeed: 326,
+      jumpPower: 640,
+      baseDamage: 20,
+      dashCd: 0.8,
+      skill1Cd: 8.0,
+      specialCd: 11.0,
+      ultCd: 24.0,
+      rangedCd: 0.6,
+      meleeDesc: "Namluyla biçme → dipçik kroşesi → sıfır mesafeden plazma patlaması. Basılı tutunca Çekirdek Patlaması. Koşarken jet tekmesi atar.",
+      rangedDesc: "Üçlü Plazma (K): hedefi bulan üç hızlı mermi. Basılı tutunca Işın Topu: önündeki her şeyi delen plazma ışını, düşman mermilerini de siler.",
+      specialName: "Hologram İkiz",
+      specialShort: "Kendi hologramını kurar: ikiz 4 saniye ateş eder, sonra patlar. Bu sırada kalkanı hasarı azaltır.",
+      passiveName: "Hedef Kilidi",
+      passiveDesc: "Aynı düşmana her vuruş kilidi doldurur ve hasarını artırır. Beş kilitte Işın Topu aşırı yüklenir. Zıplamayı basılı tutunca jetiyle havada asılı kalır.",
+      skills: [
+        { key: 'Q', name: "Kanat Dronları", short: "Sırtındaki üç kanat kopar, düşmanları kovalayıp üçer kez deler, sonra yerine döner", cd: 8.0, icon: 'spearRain' },
+        { key: 'F', name: "Hologram İkiz", short: "Ateş eden bir hologram kopya ve 4 saniyelik kalkan", cd: 11.0, icon: 'chronoEcho' },
+        { key: 'R', name: "Yıldız Protokolü", short: "Hedefleri haritada işaretler, gökte açılan yıldızdan ışın indirir", cd: 24.0, icon: 'aegisBeam', isUlt: true }
+      ],
+      quotes: ["Hedef işaretlendi. Kaçış ihtimali: sıfır.", "Şehir düştü. Birim ayakta.", "Uyarı: Bu biraz parlak olacak.", "Görev sürüyor. Benden başka kimse kalmasa da."],
+      combos: [
+        { dur: 0.30, reach: 104, height: 68, dmgMult: 1.0, lunge: 130, kbX: 180, kbY: -40, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.30, reach: 98, height: 78, dmgMult: 1.05, lunge: 130, kbX: 150, kbY: -200, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.56, reach: 122, height: 90, dmgMult: 1.8, lunge: 150, kbX: 420, kbY: -160, hitStop: 0.03, type: 'seismicSlam' }
+      ]
+    },
