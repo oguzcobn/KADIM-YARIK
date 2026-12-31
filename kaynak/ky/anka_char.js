@@ -1,0 +1,38 @@
+    {
+      id: 'anka',
+      name: "ANKA",
+      role: "Kül Muhafızı · Çıplak El ve Ateş Kuşu",
+      universe: "Küllenen Kaf Dağı",
+      difficulty: 'Orta',
+      accent: '#FF9A2E',
+      secondary: '#B3261E',
+      glow: 'rgba(255, 154, 46, 0.36)',
+      bgGrad: ["#1A0B0C", "#7A2A12"],
+      stats: { hp: 112, speed: 94, power: 91 },
+      maxHp: 112,
+      moveSpeed: 334,
+      jumpPower: 655,
+      baseDamage: 20,
+      dashCd: 0.75,
+      skill1Cd: 8.0,
+      specialCd: 11.0,
+      ultCd: 24.0,
+      rangedCd: 0.6,
+      meleeDesc: "Alev avuç → yükselen diz ve dirsek → dönen anka tekmesi. Basılı tutunca Anka Nefesi: iki avcundan ateş püskürtür. Koşarken uçan yan tekme atar.",
+      rangedDesc: "Tüy Hançerleri (K): yelpaze gibi açılan üç yanan tüy. Basılı tutunca Anka Avı: ateş kuşu düşmanların içinden dalıp geçer, sonra dönüp bir daha geçer.",
+      specialName: "Anka İnişi",
+      specialShort: "Ateş kuşu gökten çakılır. Yerde kalan köz ağı düşmanı yakar, üstünde durunca ANKA'nın canını doldurur.",
+      passiveName: "Küllerinden Doğan",
+      passiveDesc: "Ölümcül darbede küle döner ve canının %40'ıyla yeniden doğar (60 saniyede bir). Her vuruş çevresinde bir köz tüyü yakar. Beş tüyde Anka Avı çok daha güçlüdür. Zıplamayı basılı tutunca tüy peleriniyle süzülür.",
+      skills: [
+        { key: 'Q', name: "Alev Kurdelesi", short: "Dönerek çevresine ateş kurdeleleri sarar, yakındakileri ve mermileri yakar", cd: 8.0, icon: 'spearRain' },
+        { key: 'F', name: "Anka İnişi", short: "Ateş kuşu gökten çakılır, ardında yakan ve iyileştiren köz ağı kalır", cd: 11.0, icon: 'chronoEcho' },
+        { key: 'R', name: "Yeniden Doğuş", short: "Dev anka arkasında yükselir, kanat çırptıkça yakar, sonra sahneyi biçerek uçar", cd: 24.0, icon: 'aegisBeam', isUlt: true }
+      ],
+      quotes: ["Kül olmak bir son değil. Ben orada başlarım.", "Kanatlarım sırtımda değil, içimde.", "Yanacaksak birlikte yanarız. Kalkan ben olurum.", "O kuş beni seçmedi. Birbirimizi bulduk."],
+      combos: [
+        { dur: 0.30, reach: 104, height: 68, dmgMult: 1.0, lunge: 130, kbX: 180, kbY: -40, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.30, reach: 98, height: 78, dmgMult: 1.05, lunge: 130, kbX: 150, kbY: -200, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.56, reach: 122, height: 90, dmgMult: 1.8, lunge: 150, kbX: 420, kbY: -160, hitStop: 0.03, type: 'seismicSlam' }
+      ]
+    },

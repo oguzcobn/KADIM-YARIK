@@ -1,0 +1,38 @@
+    {
+      id: 'boru',
+      name: 'BÖRÜ',
+      role: 'Özel Harekât · Menzilli ve Taktik',
+      universe: 'Sınır Karakolu',
+      difficulty: 'Orta',
+      accent: '#8FD8E8',
+      secondary: '#6E7650',
+      glow: 'rgba(143, 216, 232, 0.32)',
+      bgGrad: ['#0A1018', '#2A3626'],
+      stats: { hp: 128, speed: 80, power: 86 },
+      maxHp: 128,
+      moveSpeed: 318,
+      jumpPower: 665,
+      baseDamage: 18,
+      dashCd: 0.85,
+      skill1Cd: 7.5,
+      specialCd: 14.0,
+      ultCd: 20.0,
+      rangedCd: 0.4,
+      meleeDesc: 'Dipçik Vuruşu → Bot Tekmesi → Yükselen Dipçik. Basılı tutunca diz çöküp yakın mesafede seri atış yapar.',
+      rangedDesc: 'G3 (K): üçlü atış, basılı tutunca sürer. Yirmi mermi. Şarjör bitince kendisi değiştirir. Yürürken, koşarken ve çömelirken ateş eder.',
+      specialName: 'Sis Bombası',
+      specialShort: 'Duman perdesi: içindeki düşman onu göremez, yüzde kırk fazla hasar alır.',
+      passiveName: 'Soğukkanlı',
+      passiveDesc: 'Çömelirken ya da yerinde dururken attığı mermiler yüzde otuz daha sert vurur.',
+      skills: [
+        { key: 'Q', name: 'Kayarak Baskın', short: 'Yerde kayar, düşmanı devirir ve ayağa kalkarken ateş eder', cd: 7.5, icon: 'shadowStep' },
+        { key: 'F', name: 'Sis Bombası', short: 'Duman perdesi düşmanı kör eder, mermiler sertleşir', cd: 14.0, icon: 'blizzard' },
+        { key: 'R', name: 'Börü Ruhu', short: 'Kurt ruhu kükrer, sekiz saniye mermi bitmez ve düşmanı deler', cd: 20.0, icon: 'aegisBeam', isUlt: true }
+      ],
+      quotes: ['Temas. Karşılık veriyorum.', 'Sessiz ol. Dinle.', 'Bu sınır geçilmez.', 'Sürü beni bekler.'],
+      combos: [
+        { dur: 0.28, reach: 94, height: 60, dmgMult: 0.95, lunge: 120, kbX: 180, kbY: -50, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.30, reach: 98, height: 60, dmgMult: 1.05, lunge: 110, kbX: 260, kbY: -90, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.42, reach: 96, height: 92, dmgMult: 1.55, lunge: 140, kbX: 180, kbY: -410, hitStop: 0.03, type: 'seismicSlam' }
+      ]
+    },

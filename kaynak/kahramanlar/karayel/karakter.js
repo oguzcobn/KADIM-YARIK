@@ -1,0 +1,38 @@
+    {
+      id: 'karayel',
+      name: "KARAYEL",
+      role: "Trabzon Kahramanı · Ateş ve Şimşek Sopası",
+      universe: "Fırtınalı Trabzon Kalesi",
+      difficulty: 'Orta',
+      accent: '#4FC8FF',
+      secondary: '#B3263A',
+      glow: 'rgba(79, 200, 255, 0.36)',
+      bgGrad: ["#0C1626", "#6B1B2C"],
+      stats: { hp: 118, speed: 92, power: 92 },
+      maxHp: 118,
+      moveSpeed: 330,
+      jumpPower: 660,
+      baseDamage: 20,
+      dashCd: 0.78,
+      skill1Cd: 8.5,
+      specialCd: 11.5,
+      ultCd: 25.0,
+      rangedCd: 0.65,
+      meleeDesc: "Şimşek ucu → ateş ucu → değirmen: sopayı çevirip yere indirir. Koşarken sopayı sırık yapıp çift tekme atar. Basılı tutunca Üç Rüzgâr: ateş, şimşek ve deniz tek saplamada birleşir.",
+      rangedDesc: "Şimşek Mızrağı (K): düşmanı delip arkadakine sıçrar. Basılı tutunca Dönen Değirmen: sopa dönerek uçar, düşmanların arasında kalır, sonra eline geri gelir.",
+      specialName: "Deniz Feneri",
+      specialShort: "Sopayla göğe yükselip yere saplar. Rün çemberi açılır, fener sütunu düşmanları içine çekip çarpar.",
+      passiveName: "Üç Rüzgâr",
+      passiveDesc: "Her vuruş sırayla ateş, şimşek ve deniz işareti yakar. Üçü yanınca değirmen vuruşu patlar, şimşek dört düşmana sıçrar ve KARAYEL biraz can kazanır. Zıplamayı basılı tutunca sopasını pervane gibi çevirip süzülür.",
+      skills: [
+        { key: 'Q', name: "Kara Dalga", short: "Sopayı yerden savurur, şimşekli dev bir dalga düşmanları önüne katıp sürükler", cd: 8.5, icon: 'spearRain' },
+        { key: 'F', name: "Deniz Feneri", short: "Rün çemberi ve fener sütunu: içine çeker, çarpar, sonunda patlar", cd: 11.5, icon: 'chronoEcho' },
+        { key: 'R', name: "Karadeniz Kabarınca", short: "Ateş hortumu ve dev dalga sahneyi kaplar. Sonra 8 saniye Fırtına Hâli: her vuruş şimşek saçar", cd: 25.0, icon: 'aegisBeam', isUlt: true }
+      ],
+      quotes: ["Karadeniz bu, sakinine aldanma.", "Dedem derdi ki: dalgaya sırtını dönme.", "Fırtına çıktı. Ben de çıktım.", "Horon bitmeden kimse gitmiyor."],
+      combos: [
+        { dur: 0.30, reach: 118, height: 76, dmgMult: 1.0, lunge: 120, kbX: 170, kbY: -40, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.32, reach: 118, height: 78, dmgMult: 1.05, lunge: 130, kbX: 150, kbY: -190, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.58, reach: 130, height: 96, dmgMult: 1.85, lunge: 140, kbX: 400, kbY: -190, hitStop: 0.03, type: 'seismicSlam' }
+      ]
+    },

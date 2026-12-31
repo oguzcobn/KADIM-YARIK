@@ -1,0 +1,38 @@
+    {
+      id: 'claude',
+      name: 'CLAUDE',
+      role: 'Boş Kefenin Kantarcısı · Kaldıraç ve Alan',
+      universe: 'Terazan · Asılı Çarşı',
+      difficulty: 'Zor',
+      accent: '#D61F5C',
+      secondary: '#B08A4A',
+      glow: 'rgba(214, 31, 92, 0.32)',
+      bgGrad: ['#1D1A2E', '#56344F'],
+      stats: { hp: 112, speed: 64, power: 86 },
+      maxHp: 112,
+      moveSpeed: 296,
+      jumpPower: 668,
+      baseDamage: 20,
+      dashCd: 1.1,
+      skill1Cd: 6.2,
+      specialCd: 10.5,
+      ultCd: 19.0,
+      rangedCd: 0.55,
+      meleeDesc: 'Kantar: Çengel (kendine çeker) → Sürgü (topuzla iter) → Kaldıraç (havaya atar). Basılı tutunca Tam Okka: topuz onu yerden keser.',
+      rangedDesc: 'Dirhem (K): yapışan pirinç ağırlık, her isabet 1 BORÇ yazar. Basılı tutunca topuzu salar ve peşinden uçar.',
+      specialName: 'Tahterevalli',
+      specialShort: 'Yere dev bir kiriş kurar; bir uca düşen, öteki uçtakini fırlatır.',
+      passiveName: 'Kantar Kolu',
+      passiveDesc: 'Her J isabeti topuzu bir çentik dışarı iter. Hafifken zıplamayı basılı tutunca süzülür; ağırken çift zıplayamaz. Atılmak ve Tam Okka çentiği başa alır. Çok hafif olduğu için darbeler onu daha uzağa savurur.',
+      skills: [
+        { key: 'Q', name: 'Dara Düş', short: 'Düşmanın ağırlığını alır: o havada süzülür, sen ağırlaşırsın', cd: 6.2, icon: 'shadowStep' },
+        { key: 'F', name: 'Tahterevalli', short: 'Bir uca düşen, öteki uçtakini fırlatır; üç hakkı var', cd: 10.5, icon: 'tectonicCrush' },
+        { key: 'R', name: 'Son Tartım', short: 'Herkesi havada tartar, borçlarıyla birlikte yere indirir', cd: 19.0, icon: 'grandStasis', isUlt: true }
+      ],
+      quotes: ['Çık kefeye. Bakalım kaç okka ediyorsun.', 'Bir şehir ağırlığınca!', 'Kefe denk. Borcun kapandı.', 'Bırakın… artık hafifim.'],
+      combos: [
+        { dur: 0.26, reach: 92, height: 60, dmgMult: 0.9, lunge: 90, kbX: -70, kbY: 0, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.27, reach: 108, height: 60, dmgMult: 1.05, lunge: 120, kbX: 250, kbY: -60, hitStop: 0.02, type: 'crossKatana' },
+        { dur: 0.36, reach: 112, height: 120, dmgMult: 1.6, lunge: 50, kbX: 40, kbY: -440, hitStop: 0.03, type: 'twinLift' }
+      ]
+    },

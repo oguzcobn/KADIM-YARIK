@@ -1,0 +1,29 @@
+{
+ "id": "karayel",
+ "sira": 38,
+ "muzik": "light",
+ "yer": "Fırtınalı Trabzon Kalesi",
+ "durus": {
+  "k": "vanguard",
+  "spd": 1.04,
+  "wDrop": 2,
+  "dip": 5,
+  "restStyle": "plant",
+  "lbl": "Fırtına nöbetçisi"
+ },
+ "unvan": [
+  "Surların Son Nöbetçisi",
+  "Last Watch on the Walls"
+ ],
+ "gorevBaslik": [
+  "Tersine Çalan Kemençe",
+  "The Kemenche Played Backwards"
+ ],
+ "seslendirme": "Deniz kabardı, şehir uyandı. Surların üstünde bir gölge sopasını çeviriyor. Trabzon’un kahramanı, Karayel!",
+ "mermiler": [
+  "tkMiz"
+ ],
+ "vurus": "tkVurus",
+ "hasar": null,
+ "hasarCarpani": "(p.tkH > 0 ? 1.2 : 1)"
+}

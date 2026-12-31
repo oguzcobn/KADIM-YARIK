@@ -1,0 +1,2 @@
+if (pr.kind === 'smHilal') { const a = Math.atan2(pr.vy, pr.vx), g = Math.min(1, pr.life * 6), R = pr.buyuk ? 76 : 40; ctx.rotate(a); for (let i = 0; i < (pr.buyuk ? 9 : 5); i++) kyToz.toz(ctx, -R * 0.5 - i * R * 0.2, Math.sin(i * 2.3 + pr.life * 30) * R * 0.5, R * (0.34 - i * 0.02), i, 0.55 * g, i + pr.life * 9); kyToz.hilal(ctx, -R * 0.62, 0, R, 0, 1.15, g * (pr.buyuk ? 1.1 : 0.85), pr.buyuk ? 1.1 : 0.7);
+    }

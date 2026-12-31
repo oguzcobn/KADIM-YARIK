@@ -1,0 +1,38 @@
+    {
+      id: 'sidra',
+      name: "SİDRA KORS",
+      role: "Son Kubbe Ölçümcüsü · Alan Kontrolü",
+      universe: "Kırık Gönye · Askıdaki Şehirler",
+      difficulty: 'Zor',
+      accent: '#2D6BFF',
+      secondary: '#8E7347',
+      glow: 'rgba(45, 107, 255, 0.34)',
+      bgGrad: ["#10151F", "#252B36"],
+      stats: { hp: 138, speed: 62, power: 88 },
+      maxHp: 138,
+      moveSpeed: 295,
+      jumpPower: 605,
+      baseDamage: 21,
+      dashCd: 1.15,
+      skill1Cd: 6.0,
+      specialCd: 10.5,
+      ultCd: 18.0,
+      rangedCd: 1.1,
+      meleeDesc: "Dev tunç pergel: İğne Dürtüsü → Açı Makası → havaya kaldıran Yarım Yay. Basılı tutunca pergeli yere çiviler.",
+      rangedDesc: "Şakül Fırlatışı (K): sicimli pirinç şakül. Basılı tutunca hat gerilir, isabet eden düşman ideal mesafeye çekilir.",
+      specialName: "Altın Kesişim",
+      specialShort: "Dev makas kapanır; yerde Sabit Eksen varsa düşmanı oraya çekip sersemletir.",
+      passiveName: "Altın Mesafe",
+      passiveDesc: "Pergelin ucuyla ve şakülle vuruşlar düşmana çentik atar. Üçüncü çentikten sonraki ağır vuruş ya da güç, düşmanı sarsar ve atılma ile K beklemesini kısaltır. Dibine giren düşmana çentik işlemez.",
+      skills: [
+        { key: 'Q', name: "Sabit Eksen", short: "Pergeli yere çakıp çevresinde savrulur, dört saniye duran bir eksen bırakır", cd: 6.0, icon: 'tectonicCrush' },
+        { key: 'F', name: "Altın Kesişim", short: "Dev pergel makası önündeki alanı kapatır", cd: 10.5, icon: 'chronoBeam' },
+        { key: 'R', name: "Çöken Kubbe Planı", short: "Havaya kubbe planı çizer, sonra kubbeyi düşmanların üstüne çökertir", cd: 18.0, icon: 'grandStasis', isUlt: true }
+      ],
+      quotes: ["Duruşun üç derece kayık. Uzun süre ayakta kalamazsın.", "Kilit taşı kırıldı... bütün kubbe üzerine inecek!", "Ölçü alındı. Yapı kusursuz.", "Hesapta... bir sapma var..."],
+      combos: [
+        { dur: 0.24, reach: 104, height: 58, dmgMult: 0.9, lunge: 110, kbX: 160, kbY: -35, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.28, reach: 112, height: 64, dmgMult: 1.15, lunge: 95, kbX: 190, kbY: -65, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.4, reach: 118, height: 96, dmgMult: 1.65, lunge: 130, kbX: 170, kbY: -430, hitStop: 0.03, type: 'twinLift' }
+      ]
+    },

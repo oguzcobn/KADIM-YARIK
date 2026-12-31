@@ -69,3 +69,6 @@ Yayından önce BABA'daki `games/kadim-yarik` ile karşılaştırın; orada bu d
 - (yayında değil) Yeni düşman motoru YD: ZANGOÇ, VİTRAY, KUKLACI (Gotik Kale), ARICI, SÜLÜK HEKİMİ (Zehirli Orman). Yeni düşman eklemek: yeni_dusman_kes.py'ye kesim, yeni_dusman.js'te T/IS/TB/POZ/ai/liste.
 - (yayında değil) 10 yeni düşmanın tamamı YD motorunda: + Heykeltıraş, Zıpkıncı (Buzul), Kâtip, Mıknatıs, Hokkabaz (Çoklu Evren).
 - 5 yeni boss tasarımı ve görsel promptları: hazirlik/boss5 (URAZGAN, DERİN ECE, KERVANYUTAN, AKBOYNUZ, TERAZİ). Kullanıcıdan görsel bekleniyor.
+
+## 31 Aralık 2026
+Kaynak artık `kaynak/` klasöründe ve depo kendi başına derlenir (`python3 kaynak/derle.py`). Yeni kahraman/boss için `kaynak/YONERGE.md`.

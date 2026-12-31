@@ -1,0 +1,38 @@
+    {
+      id: 'zemheri',
+      name: "ZEMHERİ",
+      role: "Donmuş Gölün Postacısı · Paten ve Buz",
+      universe: "Kırık Göl",
+      difficulty: 'Zor',
+      accent: '#8FD3FF',
+      secondary: '#B3262B',
+      glow: 'rgba(143, 211, 255, 0.34)',
+      bgGrad: ["#050B16", "#12324F"],
+      stats: { hp: 112, speed: 96, power: 86 },
+      maxHp: 112,
+      moveSpeed: 330,
+      jumpPower: 620,
+      baseDamage: 19,
+      dashCd: 0.9,
+      skill1Cd: 9.0,
+      specialCd: 10.0,
+      ultCd: 21.0,
+      rangedCd: 0.42,
+      meleeDesc: "Paten bıçakları: Alçak Biçme → Ters Döner Tekme → Havada Balta. Basılı tutunca Aksel: tam dönüşlü patlama.",
+      rangedDesc: "Donmuş Mektup (K): düşmana saplanır, son mektuptan sonra hepsi birden patlar. Üç mektup düşmanı dondurur. Basılı tutunca beşli yelpaze.",
+      specialName: "Pirüet",
+      specialShort: "Dönen bıçak kasırgası mermileri kırar, sonunda buz kıymıkları saçar.",
+      passiveName: "Bıçak Keskin",
+      passiveDesc: "Koşmaz, kayar. Aynı yöne kaydıkça HIZ birikir, hız dolunca vuruşlar yarı yarıya sert olur. Ani dönüş kar fışkırtır. İkinci zıplama ayağının altına üç saniye duran bir buz basamağı bırakır.",
+      skills: [
+        { key: 'Q', name: "Göl Aynası", short: "Yeri dondurur: düşman yavaşlar, Zemheri tam hıza çıkar", cd: 9.0, icon: 'blizzard' },
+        { key: 'F', name: "Pirüet", short: "Dönen bıçaklar, mermi kırma, kıymık saçma", cd: 10.0, icon: 'iceComet' },
+        { key: 'R', name: "Zemheri", short: "En derin kış: herkes donar, sonra göl baştan sona çatlar", cd: 21.0, icon: 'frostSeal', isUlt: true }
+      ],
+      quotes: ["Mektubun var.", "Buz beni bir kez tuttu. Bir daha tutamaz.", "Teslim edildi.", "Çatlıyor... ince yerden..."],
+      combos: [
+        { dur: 0.28, reach: 92, height: 62, dmgMult: 1.0, lunge: 130, kbX: 180, kbY: -70, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.34, reach: 96, height: 78, dmgMult: 1.15, lunge: 110, kbX: 260, kbY: -160, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.48, reach: 100, height: 90, dmgMult: 1.7, lunge: 130, kbX: 220, kbY: 260, hitStop: 0.03, type: 'seismicSlam' }
+      ]
+    },

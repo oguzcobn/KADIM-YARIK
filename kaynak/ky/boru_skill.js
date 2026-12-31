@@ -1,0 +1,61 @@
+    // BÖRÜ: G3 (mermi, kovan, duman, ışık, ses), şarjör, kayarak baskın, sis bombası, börü ruhu
+    boSes(k, x) {
+      const A = AudioEngine, r = () => 0.92 + Math.random() * 0.16, v = this._boIc ? 1 : 0.6; // kapalı alanda yankı uzar
+      if (k === 'ates') { const q = r(); A.noise(0.022, 5200 * q, 0.3, 'highpass'); A.noise(0.09, 1500 * q, 0.34, 'bandpass'); A.noise(0.16, 420 * q, 0.4, 'lowpass'); A.tone(150 * q, 0.16, 'sine', 0.42, 40); A.tone(82 * q, 0.2, 'triangle', 0.24, 34); A.tone(2300 * q, 0.018, 'square', 0.035, 1500, 0.035); A.noise(0.03, 3200 * q, 0.06, 'bandpass', 0.05); A.noise(0.34, 620 * q, 0.075 * v, 'lowpass', 0.11); A.noise(0.5, 380 * q, 0.05 * v, 'lowpass', 0.25); }
+      else if (k === 'kovan') { const q = r() * (this._boIc ? 1 : 0.86); A.tone(3900 * q, 0.05, 'sine', 0.03, 3300 * q); A.tone(5600 * q, 0.035, 'sine', 0.018, null, 0.01); }
+      else if (k === 'bos') { A.tone(1700, 0.02, 'square', 0.06, 900); A.noise(0.03, 2600, 0.08, 'bandpass'); }
+      else if (k === 'cikar') { A.noise(0.05, 1900, 0.13, 'bandpass'); A.tone(420, 0.05, 'square', 0.05, 260); }
+      else if (k === 'kese') { A.noise(0.14, 700, 0.07, 'bandpass'); }
+      else if (k === 'tak') { A.noise(0.04, 2400, 0.17, 'bandpass'); A.tone(300, 0.07, 'square', 0.08, 150); }
+      else if (k === 'kur') { A.noise(0.06, 2900, 0.13, 'bandpass'); A.tone(900, 0.04, 'square', 0.05, 520); }
+      else if (k === 'birak') { A.noise(0.05, 1700, 0.2, 'bandpass'); A.tone(230, 0.08, 'square', 0.1, 110); A.tone(2600, 0.03, 'sine', 0.04, null, 0.02); }
+    },
+    boYer() { const b = this.level && this.level.biome, k = typeof b === 'number' ? b : /castle|kale|gothic|crypt/i.test(b) ? 0 : /forest|orman|swamp/i.test(b) ? 1 : /glacier|ice|buz|frost/i.test(b) ? 2 : /multi|nexus|rift|neon|lab/i.test(b) ? 3 : 0; return ((k % 4) + 4) % 4; },
+    boCarp(p) { return (p.crouch || (p.onGround && Math.abs(p.vx) < 30) ? 1.3 : 1); },
+    boSisCarp(e, dmg) { const p = this.player; return p && p.hero && p.hero.id === 'boru' && e.boSis > 0 ? Math.round(dmg * 1.4) : dmg; },
+    boruBas(p) { p.boNis = 0.6; if (p.boDol > 0) return; if (p.boMer <= 0 && !(p.boRuh > 0)) { this.boSes('bos'); this.boruDol(p); return; } if (!(p.boSeri > 0)) { p.boSeri = 3; p.boAra = p.boHazir > 0 ? 0 : 0.07; } },
+    boruDol(p) { if (p.boDol > 0 || p.boMer >= 20) return; p.boDol = 1.9; p.boDolE = 0; p.boSeri = 0; p.boNis = 0; this.spawnFloatText(p.x, p.y - 100, 'ŞARJÖR', '#C9D6A8', false); },
+    boruMermi(p) {
+      const d = p.facing, n = p.boNam || [p.x + d * 50, p.y - 60], a = p.boYon === undefined ? 0 : clamp(p.boYon, -1.2, 1.2), W = p.boDun, ruh = p.boRuh > 0, h = (Math.random() - 0.5) * 0.022, ca = Math.cos(a + h), sa = Math.sin(a + h);
+      p.boSay = (p.boSay || 0) + 1; if (!ruh) p.boMer--; p.boIsi = Math.min(1, (p.boIsi || 0) + 0.075); p.boHazir = 0.3;
+      this.projectiles.push({ kind: 'boMermi', owner: 'player', x: n[0] - d * ca * 26, y: n[1] - sa * 26, vx: d * ca * 1750, vy: sa * 1750, dmg: Math.max(1, Math.round(p.hero.baseDamage * 0.38 * (ruh ? 1.35 : 1) * this.boCarp(p) * this.heroPassiveDmgMult(p) * (p.powerBuffTimer > 0 ? 1.35 : 1))), color: ruh ? '#A8ECFF' : '#FFD98A', radius: 7, destroyOnWall: true, kbX: 60, pierce: ruh, hitIds: ruh ? new Set() : undefined, life: 0.55 });
+      const k = p.boKap || n; if (W.k.length > 44) W.k.shift(); W.k.push({ x: k[0], y: k[1], vx: -d * (60 + Math.random() * 90) + p.vx * 0.5, vy: -190 - Math.random() * 110, r: Math.random() * 6, w: (Math.random() - 0.5) * 40, t: 0, s: 0 });
+      for (let i = 0; i < 2 + (p.boIsi > 0.5 ? 1 : 0); i++) { if (W.d.length > 70) W.d.shift(); W.d.push({ x: n[0] + d * i * 5, y: n[1], vx: d * ca * (70 + Math.random() * 60) * (i ? 0.5 : 1), vy: sa * 50 - 8 - Math.random() * 14, r: 3 + Math.random() * 3, t: 0, o: 0.7 + Math.random() * 0.7, a: 0.3 + 0.16 * p.boIsi }); }
+      W.l = { x: n[0], y: n[1], t: 0.07, d, yer: p.y }; this.boSes('ates'); this.addShake(2.1, 0.07); if (GFX.shakeMult() > 0.05) this.camX -= d * 1.7 * GFX.shakeMult(); if (p.onGround && !ruh) p.vx -= d * 9;
+    },
+    boDegdi(pr, w) { // yüzeye göre çarpma: taş, ahşap, buz, metal
+      const p = this.player, W = p && p.boDun; if (!W) return; const b = this.boYer(), T = [['#B9B4A8', '#7E7A70', 'tas'], ['#C79A62', '#7A5230', 'odun'], ['#DDF6FF', '#8FCBE6', 'cam'], ['#FFE9A8', '#FF9A3A', 'metal']][b], nx = w && w.nx !== undefined ? w.nx : -Math.sign(pr.vx), ny = w && w.ny !== undefined ? w.ny : 0;
+      for (let i = 0; i < 9; i++) { if (W.i.length > 80) W.i.shift(); const a = Math.atan2(ny, nx) + (Math.random() - 0.5) * 2, v = 60 + Math.random() * (T[2] === 'metal' ? 330 : 190); W.i.push({ x: pr.x, y: pr.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 50, c: T[i % 2], m: T[2], t: 0, o: 0.25 + Math.random() * 0.35, r: Math.random() * 6, s: 1.4 + Math.random() * 2.6 }); }
+      if (T[2] !== 'metal') for (let i = 0; i < 2; i++) W.d.push({ x: pr.x, y: pr.y, vx: nx * 26, vy: -14, r: 4, t: 0, o: 0.6, a: 0.3, c: T[1] }); AudioEngine.noise(0.04, T[2] === 'metal' ? 4200 : T[2] === 'cam' ? 5200 : T[2] === 'odun' ? 900 : 1500, 0.05, 'bandpass');
+    },
+    boruTick(p, dt) {
+      if (!p.boDun) { p.boDun = { k: [], d: [], i: [], l: null }; p.boMer = 20; p.boSeri = 0; p.boAra = 0; p.boIsi = 0; p.boDol = 0; p.boSay = 0; p.boRuh = 0; }
+      const W = p.boDun, L = this.level; this._boIc = this.boYer() === 0; if (!p._boV || !this.vfx.includes(p._boV)) { this.spawnVfx({ kind: 'boDunya', p, x: p.x, y: p.y, life: 1e6 }); p._boV = this.vfx[this.vfx.length - 1]; }
+      p.boNis = Math.max(0, (p.boNis || 0) - dt); p.boHazir = Math.max(0, (p.boHazir || 0) - dt); p.boIsi = Math.max(0, p.boIsi - dt * 0.34); if (p.boRuh > 0) { p.boRuh -= dt; if (p.boRuh <= 0) { p.boRuh = 0; this.spawnFloatText(p.x, p.y - 104, 'RUH ÇEKİLDİ', '#9FC6D0', false); } }
+      // hedefe hafif yönelme: önündeki en yakın düşmanın gövdesi
+      let h = null, m = 620; for (const e of L.enemies) { if (e.boSis > 0) e.boSis -= dt; const dx = (e.x - p.x) * p.facing; if (e.hp > 0 && dx > 30 && dx < m && Math.abs(e.y - p.y) < 40 + dx * 0.42) { m = dx; h = e; } } p.boAci = h ? clamp(Math.atan2(h.y - h.h * 0.55 - (p.y - (p.crouch ? 40 : 60)), m), -0.5, 0.42) : 0;
+      if (p.boDol > 0) { const o = 1.9 - p.boDol; p.boDol -= dt; const y = 1.9 - p.boDol; for (const [t, s] of [[0.44, 'cikar'], [0.76, 'kese'], [0.96, 'kese'], [1.25, 'tak'], [1.58, 'kur'], [1.68, 'birak']]) if (o < t && y >= t) this.boSes(s); if (o < 1.25 && y >= 1.25) p.boMer = 20; if (p.dashTimer > 0 || p.hurtFlash > 0.2) { if (y < 1.25) { p.boDol = 0; p.boBek = 0.5; } } if (p.boDol < 0) p.boDol = 0; }
+      if (p.boBek > 0) p.boBek -= dt;
+      const at = p.attackTimer > 0 ? p.attackTimer : 0, ad = (KYAnim.get(p).clip || {}).name, mesgul = p.dashTimer > 0 || (p.castTimer > 0 && !p.boKay) || p.mistTimer > 0 || p.hp <= 0 || p.blocking;
+      if (ad === 'atkCharged' && at > (p.boAtE || 0) + 0.02) { p.boSeri = Math.min(6, p.boRuh > 0 ? 6 : p.boMer); p.boAra = 0.05; p.boSerbest = 0.7; } p.boAtE = at; if (p.boSerbest > 0) p.boSerbest -= dt;
+      if (Input.down && Input.down('ranged') && !(p.boSeri > 0) && !mesgul && at <= 0.05 && !(p.boDol > 0) && (p.boMer > 0 || p.boRuh > 0) && p.boHazir > 0) { p.boSeri = 1; p.boAra = Math.max(p.boAra, 0); }
+      if (p.boSeri > 0) { p.boNis = Math.max(p.boNis, 0.4); p.boAra -= dt; if (mesgul || (at > 0.05 && !(p.boSerbest > 0))) p.boSeri = 0; else if (p.boAra <= 0) { p.boAra += p.boRuh > 0 ? 0.078 : 0.105; p.boSeri--; this.boruMermi(p); if (p.boMer <= 0 && !(p.boRuh > 0)) { p.boSeri = 0; p.boBek = 0.28; this.skillEvents.push({ delay: 0.12, fn: () => this.boSes('bos') }); } } }
+      if (p.boMer <= 0 && !(p.boDol > 0) && !(p.boBek > 0) && !mesgul && !(p.boRuh > 0) && at <= 0.05) this.boruDol(p);
+      if (p.boKay > 0) { p.boKay -= dt; p.vx = p.facing * 560 * Math.min(1, p.boKay * 4 + 0.3); for (const e of L.enemies) if (e.hp > 0 && !p.boKayV.has(e) && Math.abs(e.x - p.x - p.facing * 26) < 46 + e.w * 0.5 && Math.abs(e.y - p.y) < 60) { p.boKayV.add(e); this.hitEnemy(e, Math.round(p.hero.baseDamage * 1.5), p.facing * 80, -300, true, { stun: 0.8 }); } if (Math.random() < dt * 40) W.d.push({ x: p.x + p.facing * 20, y: p.y - 3, vx: -p.facing * 40, vy: -20, r: 5, t: 0, o: 0.5, a: 0.34, c: '#A79C86' }); if (p.boKay <= 0) { p.boKay = 0; p.boNis = 0.8; p.boSeri = Math.min(5, p.boRuh > 0 ? 5 : p.boMer); p.boAra = 0.1; } }
+      if (p.boBom) { const b = p.boBom, x0 = b.x, y0 = b.y; b.vy += 900 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vx * dt * 0.05; const w = this.raycastSolidWall(x0, y0, b.x, b.y, 4); if (w) { b.x = w.x; b.y = w.y - (w.ny < 0 ? 1 : 0); if (w.ny < 0) { b.vy *= -0.35; b.vx *= 0.5; } else b.vx *= -0.4; AudioEngine.tone(620, 0.05, 'square', 0.05, 380); } b.t -= dt; if (b.t <= 0) { p.boSis = { x: b.x, y: b.y, t: 5, r: 175 }; p.boBom = null; AudioEngine.noise(0.9, 1800, 0.16, 'highpass'); AudioEngine.noise(0.3, 300, 0.24, 'lowpass'); } }
+      if (p.boSis) { const s = p.boSis; s.t -= dt; for (const e of L.enemies) if (e.hp > 0 && Math.abs(e.x - s.x) < s.r && Math.abs(e.y - s.y) < 130 && s.t < 4.8) { if (!(e.boSis > 0)) this.spawnFloatText(e.x, e.y - e.h - 14, '?', '#C9D3D6', false); e.boSis = 0.3; e.stunTimer = Math.max(e.stunTimer || 0, e.isBoss ? 0.05 : 0.25); e.windup = 0; } if (Math.abs(p.x - s.x) < s.r * 0.9 && Math.abs(p.y - s.y) < 130) p.invulnTimer = Math.max(p.invulnTimer || 0, 0.08); if (s.t <= 0) p.boSis = null; }
+      // dünya parçacıkları: silahtan bağımsız yaşar
+      const g = Math.sin((this.time || 0) * 0.5) * 9 + 7; for (const c of W.k) { c.t += dt; if (c.s >= 4) continue; const x0 = c.x, y0 = c.y; c.vy += 980 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.r += c.w * dt; const w = this.raycastSolidWall(x0, y0, c.x, c.y + 1.5, 1.5); if (w) { c.x = w.x; c.y = w.y - (w.ny < 0 ? 1.5 : 0); if (w.ny < 0) { c.vy = -Math.abs(c.vy) * (0.3 + Math.random() * 0.16); c.vx *= 0.6; } else c.vx *= -0.5; c.w *= -0.6; c.s++; if (c.s < 3) this.boSes('kovan'); if (Math.abs(c.vy) < 34) { c.s = 4; c.r = Math.round(c.r / Math.PI) * Math.PI; } } } W.k = W.k.filter((c) => c.t < 4.5);
+      for (const s of W.d) { s.t += dt; const q = Math.exp(-dt * 3.4); s.vx = s.vx * q + g * (1 - q); s.vy = s.vy * q - 24 * (1 - q); s.x += s.vx * dt; s.y += s.vy * dt; s.r += dt * 16 * (1 - s.t / s.o * 0.5); } W.d = W.d.filter((s) => s.t < s.o); for (const c of W.i) { c.t += dt; c.vy += (c.m === 'metal' ? 420 : 760) * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.r += dt * 9; } W.i = W.i.filter((c) => c.t < c.o); if (W.l && (W.l.t -= dt) <= 0) W.l = null;
+    },
+    boruSkill(p, k, m) {
+      const base = p.hero.baseDamage, d = p.facing, L = this.level, G = this;
+      if (k === 'q') { this.startCastPose(p, 'skyRaise', 0.95, false); p.invulnTimer = Math.max(p.invulnTimer, 0.6); p.boSeri = 0; p.boDol = 0; p.boKay = 0.52; p.boKayV = new Set(); AudioEngine.noise(0.4, 520, 0.14, 'lowpass'); }
+      else if (k === 'f') { p.kyOz = ['nova', 6]; p.boNis = 0; p.boSeri = 0; this.skillEvents.push({ delay: 0.26, fn: () => { p.boBom = { x: p.x + d * 34, y: p.y - 74, vx: d * 330, vy: -190, r: 0, t: 0.62 }; AudioEngine.sfxSwing(p.hero.id, 0); } }); }
+      else if (k === 'r') {
+        this.startCastPose(p, 'skyRaise', 1.5, true); p.invulnTimer = Math.max(p.invulnTimer, 1.7); p.vx = 0; p.boSeri = 0; p.boDol = 0; const x0 = p.x, y0 = p.y; this.spawnVfx({ kind: 'boKurt', x: x0, y: y0, life: 2.1, layer: 'back' });
+        AudioEngine.tone(190, 0.9, 'sawtooth', 0.09, 420, 0.2); AudioEngine.tone(192, 1.2, 'triangle', 0.16, 440, 0.2); AudioEngine.tone(430, 0.7, 'triangle', 0.14, 250, 1.0);
+        for (let i = 0; i < 3; i++) this.skillEvents.push({ delay: 0.6 + i * 0.26, fn: () => { AudioEngine.sfxAirSlam(); G.addShake(i ? 8 : 14, 0.26); if (!i) G.triggerFlash('#A8ECFF', 0.2, 0.26); G.spawnVfx({ kind: 'boHalka', x: x0, y: y0 - 60, r: 300 + i * 70, life: 0.6 }); for (const e of L.enemies) if (e.hp > 0 && Math.abs(e.x - x0) < 330 + i * 60 && Math.abs(e.y - y0) < 220) G.hitEnemy(e, Math.round(base * [4.4, 2, 3.4][i] * m), (e.x >= x0 ? 1 : -1) * (i === 2 ? 340 : 60), i === 2 ? -240 : -40, i !== 1, { stun: 0.7 }); } });
+        this.skillEvents.push({ delay: 1.25, fn: () => { p.boRuh = 8; p.boMer = 20; G.spawnFloatText(p.x, p.y - 118, 'BÖRÜ RUHU', '#BDF2FF', true); } });
+      }
+    },

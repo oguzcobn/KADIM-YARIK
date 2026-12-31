@@ -1,0 +1,38 @@
+    {
+      id: 'carmina',
+      name: 'CARMINA',
+      role: 'Kurdele Dansçısı · Ritim ve Kontrol',
+      universe: 'Müziği Çalınan Şehir',
+      difficulty: 'Orta',
+      accent: '#FF4A34',
+      secondary: '#F2B544',
+      glow: 'rgba(255, 74, 52, 0.36)',
+      bgGrad: ['#1C0509', '#5A0F16'],
+      stats: { hp: 118, speed: 93, power: 82 },
+      maxHp: 118,
+      moveSpeed: 338,
+      jumpPower: 685,
+      baseDamage: 17,
+      dashCd: 0.78,
+      skill1Cd: 8.0,
+      specialCd: 10.0,
+      ultCd: 17.0,
+      rangedCd: 0.6,
+      meleeDesc: 'İki Uzun Kurdele: Şaklatma → Flamenko Dönüşü → El Üstünde Çift Tekme. Havada ikinci zıplayışta kurdelesini göğe atıp sallanır.',
+      rangedDesc: 'Gül Atışı: dönen bir gül fırlatır, değdiği yerde yaprak yaprak patlar.',
+      specialName: 'Dans Daveti',
+      specialShort: 'Yakındaki düşmanlar birkaç saniye dans eder, saldıramaz.',
+      passiveName: 'Ritim',
+      passiveDesc: 'Başının üstündeki çizgiler birleşirken vurursan ritim artar. Her vuruş onu yüzde altı güçlendirir, yüzde üç hızlandırır, en çok sekiz kat. Ritmi kaçırırsan sıfırlanır.',
+      skills: [
+        { key: 'Q', name: 'Kurdele Kementi', short: 'Bir düşmanı yakalar, çevirir ve ötekilerin üstüne fırlatır', cd: 8.0, icon: 'spearRain' },
+        { key: 'F', name: 'Dans Daveti', short: 'Yakındaki düşmanlar dans etmeye başlar, saldıramaz', cd: 10.0, icon: 'shadowStep' },
+        { key: 'R', name: 'Son Gösteri', short: 'Sahne kararır, dev bir gül açar ve reveransla patlar', cd: 17.0, icon: 'hellNova', isUlt: true }
+      ],
+      quotes: ['Müziğimi geri ver!', 'Bir, iki, üç... yere!', 'Dans etmeyi bilmiyor musun? Öğretirim.', 'Alkış istemem. Müziğimi isterim.'],
+      combos: [
+        { dur: 0.24, reach: 138, height: 58, dmgMult: 0.95, lunge: 110, kbX: 150, kbY: -60, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.30, reach: 126, height: 90, dmgMult: 1.1, lunge: 110, kbX: 110, kbY: -260, hitStop: 0, type: 'twinLift' },
+        { dur: 0.44, reach: 122, height: 90, dmgMult: 1.6, lunge: 150, kbX: 330, kbY: -120, hitStop: 0.025, type: 'seismicSlam', breaksFloor: true }
+      ]
+    },

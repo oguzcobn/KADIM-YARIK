@@ -1,0 +1,38 @@
+    {
+      id: 'gpt',
+      name: "GPT",
+      role: "Basınç Ustası · Körük ve Su",
+      universe: "Batık Pompa İstasyonu",
+      difficulty: 'Orta',
+      accent: '#E8A21C',
+      secondary: '#3FB6B0',
+      glow: 'rgba(232, 162, 28, 0.32)',
+      bgGrad: ["#0A1216", "#3A2412"],
+      stats: { hp: 162, speed: 50, power: 94 },
+      maxHp: 162,
+      moveSpeed: 268,
+      jumpPower: 580,
+      baseDamage: 23,
+      dashCd: 1.3,
+      skill1Cd: 8.0,
+      specialCd: 11.5,
+      ultCd: 20.0,
+      rangedCd: 0.75,
+      meleeDesc: "Meşe körük: Gövde Vuruşu → Çek (düşmanı kendine çeker) → Üfle (hepsini savurur). Basılı tutunca körüğü doldurup patlatır.",
+      rangedDesc: "Su Topu (K): körükten fırlayan ağır su. BASINÇ arttıkça büyür ve sertleşir.",
+      specialName: "Ters Akım",
+      specialShort: "Derin nefes: düşmanları çeker, mermileri yutar, sonra hepsini kasırga gibi geri üfler.",
+      passiveName: "Basınç",
+      passiveDesc: "Vurdukça ve darbe aldıkça BASINÇ dolar. Dolunca sonraki Üfle, patlama ya da Su Topu iki kat vurur. Dört saniye içinde kullanılmazsa buhar kendiliğinden taşar ve çevresini iter.",
+      skills: [
+        { key: 'Q', name: "Girdap Izgarası", short: "Yerde bir ızgara açılır, su düşmanları ortasına çeker", cd: 8.0, icon: 'blizzard' },
+        { key: 'F', name: "Ters Akım", short: "Çeker, yutar ve geri üfler", cd: 11.5, icon: 'colossusQuake' },
+        { key: 'R', name: "Baraj Kapağı", short: "Arkasındaki kapak açılır, sel bütün alanı süpürür", cd: 20.0, icon: 'titanFortress', isUlt: true }
+      ],
+      quotes: ["Su yolunu bulur. Sen de bul.", "Kapakları açın!", "Sızıntı kapandı.", "Basınç... düşüyor..."],
+      combos: [
+        { dur: 0.36, reach: 88, height: 66, dmgMult: 1.0, lunge: 110, kbX: 230, kbY: -70, hitStop: 0, type: 'seismicSlam' },
+        { dur: 0.42, reach: 120, height: 70, dmgMult: 0.8, lunge: 30, kbX: -300, kbY: -30, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.5, reach: 120, height: 80, dmgMult: 1.7, lunge: 100, kbX: 520, kbY: -190, hitStop: 0.03, type: 'seismicSlam' }
+      ]
+    },

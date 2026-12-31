@@ -1,0 +1,38 @@
+    {
+      id: 'alaz',
+      name: "ALAZ",
+      role: "Son Yangın Gözcüsü · Uçuş ve Ateş",
+      universe: "Kül Kulesi",
+      difficulty: 'Orta',
+      accent: '#FF7A1F',
+      secondary: '#FFD27A',
+      glow: 'rgba(255, 122, 31, 0.36)',
+      bgGrad: ["#140806", "#5A1D08"],
+      stats: { hp: 124, speed: 82, power: 90 },
+      maxHp: 124,
+      moveSpeed: 334,
+      jumpPower: 630,
+      baseDamage: 20,
+      dashCd: 1.0,
+      skill1Cd: 7.5,
+      specialCd: 11.0,
+      ultCd: 21.0,
+      rangedCd: 0.6,
+      meleeDesc: "Alev yumrukları: Kroşe → Dönerek Tekme → İki Elle Patlama. Basılı tutunca koru avuçlarında sıkıştırıp patlatır.",
+      rangedDesc: "Ateş Topu (K): çarptığı yerde patlar. Basılı tutunca iki avucundan alev püskürtür, gelen mermileri yakar.",
+      specialName: "Ateş Hortumu",
+      specialShort: "Yürüyen bir ateş hortumu düşmanları içine çeker, kaldırır ve sonunda patlar.",
+      passiveName: "Serbest Uçuş",
+      passiveDesc: "Havada yeniden zıpla ya da zıplamayı tutmaya devam et: ayakları tutuşur ve her yöne uçar. Uçtukça ISI azalır, yere basınca dolar. Hızlı uçarken değdiği düşmanı yakar.",
+      skills: [
+        { key: 'Q', name: "Kuyruklu Yıldız", short: "Yükselir, göktaşı gibi dalar, yeri yakar", cd: 7.5, icon: 'meteor' },
+        { key: 'F', name: "Ateş Hortumu", short: "Yürüyen hortum çeker, kaldırır, patlar", cd: 11.0, icon: 'hellNova' },
+        { key: 'R', name: "Beyaz Kor", short: "Bedeni beyaza döner, küçük bir güneş gibi patlar", cd: 21.0, icon: 'aegisBeam', isUlt: true }
+      ],
+      quotes: ["Bir şehri içimde taşıyorum. Hâlâ yanıyor.", "Kuleden gördüm seni.", "Söndü sanma. Kordu.", "Isı... düşüyor..."],
+      combos: [
+        { dur: 0.3, reach: 84, height: 64, dmgMult: 1.0, lunge: 130, kbX: 200, kbY: -60, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.36, reach: 92, height: 74, dmgMult: 1.15, lunge: 90, kbX: 280, kbY: -140, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.46, reach: 118, height: 80, dmgMult: 1.7, lunge: 110, kbX: 480, kbY: -200, hitStop: 0.03, type: 'crossKatana' }
+      ]
+    },

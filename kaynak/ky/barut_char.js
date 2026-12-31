@@ -1,0 +1,38 @@
+    {
+      id: 'barut',
+      name: 'BARUT',
+      role: 'Sokak Dövüşçüsü · Yakın Dövüş',
+      universe: 'Yarığın Yuttuğu Mahalle',
+      difficulty: 'Kolay',
+      accent: '#FF9A2A',
+      secondary: '#D8CDB4',
+      glow: 'rgba(255, 154, 42, 0.34)',
+      bgGrad: ['#120D10', '#4A2A12'],
+      stats: { hp: 138, speed: 82, power: 92 },
+      maxHp: 138,
+      moveSpeed: 312,
+      jumpPower: 660,
+      baseDamage: 20,
+      dashCd: 0.85,
+      skill1Cd: 7.0,
+      specialCd: 13.0,
+      ultCd: 22.0,
+      rangedCd: 0.8,
+      meleeDesc: 'Sargılı Yumruklar: Savurma Sağ → Dirsek → Aparkat. Koşarken omuz atar, atılırken uçan diz çıkarır.',
+      rangedDesc: 'Tuğla: yerden aldığı tuğlayı fırlatır, çarptığı düşmanı sersemletir.',
+      specialName: 'Mahallenin Gölgeleri',
+      specialShort: 'Sokağından iki gölge gelir, sekiz saniye yanında dövüşür.',
+      passiveName: 'Çıplak Yumruk',
+      passiveDesc: 'Aynı düşmana beşinci isabette zırhını kırar. Zırhı kırılan düşman beş saniye boyunca yüzde otuz beş daha çok hasar alır.',
+      skills: [
+        { key: 'Q', name: 'Kafa ve Diz', short: 'Yakalar, kafa atar, diziyle havaya kaldırır', cd: 7.0, icon: 'tectonicCrush' },
+        { key: 'F', name: 'Mahallenin Gölgeleri', short: 'İki gölge sekiz saniye yanında dövüşür', cd: 13.0, icon: 'shadowStep' },
+        { key: 'R', name: 'Alev Sargılar', short: 'Sargıları tutuşur, on saniye yanan yumruklarla dövüşür', cd: 22.0, icon: 'hellNova', isUlt: true }
+      ],
+      quotes: ['...', 'Çekil.', 'Mahallem nerede?', 'Yeter.'],
+      combos: [
+        { dur: 0.27, reach: 92, height: 60, dmgMult: 1.0, lunge: 130, kbX: 190, kbY: -50, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.27, reach: 88, height: 60, dmgMult: 1.1, lunge: 120, kbX: 150, kbY: -80, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.42, reach: 96, height: 96, dmgMult: 1.65, lunge: 150, kbX: 180, kbY: -430, hitStop: 0.03, type: 'seismicSlam' }
+      ]
+    },

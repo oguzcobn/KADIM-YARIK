@@ -1,0 +1,38 @@
+    {
+      id: 'yanki',
+      name: "YANKI",
+      role: "Son Yankı · Ritim ve Ses Dalgası",
+      universe: "İlk Yarıkta Silinen Evren",
+      difficulty: 'Zor',
+      accent: '#5CE1E6',
+      secondary: '#F2C14E',
+      glow: 'rgba(92, 225, 230, 0.34)',
+      bgGrad: ["#0B1026", "#1B1F3B"],
+      stats: { hp: 108, speed: 92, power: 80 },
+      maxHp: 108,
+      moveSpeed: 340,
+      jumpPower: 680,
+      baseDamage: 17,
+      dashCd: 0.8,
+      skill1Cd: 6.5,
+      specialCd: 9.0,
+      ultCd: 17.0,
+      rangedCd: 0.7,
+      meleeDesc: "ÇATAL ve FISILTI: Çatal Dürtüşü → Çatal Çevirme → hançerle üç Fısıltı kesişi. Vuruşlar REZONANS doldurur; ritimle vurmak daha hızlı doldurur.",
+      rangedDesc: "Ses Dalgası (K): genişleyerek ilerler, düşmanların içinden geçer. Rezonans yarıyı geçince menzili artar.",
+      specialName: "Yankı Bırakma",
+      specialShort: "Rezonansı harcar; son üç saniyedeki vuruşlarını tekrarlayan bir yankı bırakır.",
+      passiveName: "Rezonans",
+      passiveDesc: "Yarım saniyelik ritme denk gelen vuruşlar yüzde elli fazla Rezonans kazandırır. Yarıyı geçince dalgalar uzar ve damarları parlar; darbe alınca azalır. Atılırken saydamlaşır, içinden geçtiği düşmandan Rezonans çalar.",
+      skills: [
+        { key: 'Q', name: "Rezonans Tokmağı", short: "Çatalı yere vurur, iki ses halkası yeri tarayarak ilerler", cd: 6.5, icon: 'colossusQuake' },
+        { key: 'F', name: "Yankı Bırakma", short: "Kendi yankısını bırakır, yankı son vuruşlarını tekrarlar", cd: 9.0, icon: 'chronoEcho' },
+        { key: 'R', name: "Son Yankı", short: "Tek bir çığlık bütün mermileri siler ve herkesi sersemletir", cd: 17.0, icon: 'hellNova', isUlt: true }
+      ],
+      quotes: ["Ben bir çığlık değilim. Ben o çığlıktan sonra kalanım.", "Seni duyabiliyorum. Henüz değil.", "Sessizlik de bir tondur.", "Yankım sende kalacak."],
+      combos: [
+        { dur: 0.23, reach: 104, height: 58, dmgMult: 0.95, lunge: 120, kbX: 150, kbY: -50, hitStop: 0, type: 'crossKatana' },
+        { dur: 0.26, reach: 100, height: 88, dmgMult: 1.05, lunge: 110, kbX: 110, kbY: -300, hitStop: 0, type: 'twinLift' },
+        { dur: 0.42, reach: 92, height: 70, dmgMult: 1.6, lunge: 170, kbX: 300, kbY: -120, hitStop: 0.025, type: 'crossKatana' }
+      ]
+    },
